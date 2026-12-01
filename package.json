@@ -3,13 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "description": "Custom minimal lifestyle e-commerce storefront and owner admin platform",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
+    "postinstall": "prisma generate",
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && prisma db push && tsx prisma/seed-if-empty.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed-if-empty": "tsx prisma/seed-if-empty.ts",
     "db:reset": "prisma db push --force-reset && tsx prisma/seed.ts"
   },
   "dependencies": {

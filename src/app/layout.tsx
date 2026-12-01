@@ -73,11 +73,15 @@ export default async function RootLayout({
     getCategoryTree(),
   ]);
 
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    "https://habbitobd.com";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
     name: settings.brandName,
-    url: "https://habbitobd.com",
+    url: siteUrl,
     slogan: settings.brandTagline,
     telephone: settings.hotline,
     email: settings.email,

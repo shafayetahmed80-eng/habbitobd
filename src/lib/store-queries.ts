@@ -44,22 +44,30 @@ const DEFAULT_SETTINGS_FALLBACK: StoreSettingDTO = {
 };
 
 export async function getStoreSettings(): Promise<StoreSettingDTO> {
-  const row = await prisma.storeSetting.findUnique({
-    where: { id: "default" },
-  });
-  return row ? serializeSetting(row) : DEFAULT_SETTINGS_FALLBACK;
+  try {
+    const row = await prisma.storeSetting.findUnique({
+      where: { id: "default" },
+    });
+    return row ? serializeSetting(row) : DEFAULT_SETTINGS_FALLBACK;
+  } catch {
+    return DEFAULT_SETTINGS_FALLBACK;
+  }
 }
 
 export async function getCategoryTree() {
-  const categories = await prisma.category.findMany({
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    include: {
-      _count: {
-        select: { products: { where: { status: "PUBLISHED" } } },
+  try {
+    const categories = await prisma.category.findMany({
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+      include: {
+        _count: {
+          select: { products: { where: { status: "PUBLISHED" } } },
+        },
       },
-    },
-  });
-  return serializeCategoryTree(categories);
+    });
+    return serializeCategoryTree(categories);
+  } catch {
+    return [];
+  }
 }
 
 export async function getHomePageData() {
