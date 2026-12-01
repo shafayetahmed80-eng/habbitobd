@@ -24,18 +24,19 @@
 
 ---
 
-## ২. উপায় ক — Hostinger hPanel Managed Node.js App (GitHub Auto-Deploy)
+## ২. Hostinger hPanel Managed Node.js Web App — `demo.habbitobd.com` (ধাপে ধাপে সেটআপ)
 
-1. Hostinger **hPanel → Websites → Add Website → Node.js Apps** (বা আপনার `habbitobd.com` সাইটের **Node.js / Git** সেকশন) খুলুন।
-2. ডোমেইন/সাবডোমেইন হিসেবে `demo.habbitobd.com` নির্বাচন করুন।
-3. **Import from GitHub** বেছে নিয়ে রিপোজিটরি সিলেক্ট করুন:
+1. Hostinger **hPanel → Websites → Add Website → Node.js Apps** (অথবা আপনার `habbitobd.com` হোস্টিংয়ের **Node.js Web Apps** মেনু) খুলুন।
+2. ডোমেইন / সাবডোমেইন হিসেবে **`demo.habbitobd.com`** দিন।
+3. **Import from GitHub** বেছে নিয়ে রিপোজিটরি কানেক্ট করুন:
    - **Repository:** `https://github.com/shafayetahmed80-eng/habbitobd`
    - **Branch:** `main`
-4. **Build & Runtime Settings** (যদি কাস্টম অপশন দেখায়):
+4. **Framework & Build Settings** যাচাই করুন:
+   - **Framework Preset:** `Next.js`
    - **Node.js Version:** `20.x` বা `22.x` (LTS)
-   - **Install Command:** `npm install`
    - **Build Command:** `npm run build`
-   - **Start Command:** `npm start`
+   - **Start Command:** `npm run start`
+   - **PORT:** **খালি রাখুন / হার্ডকোড করবেন না** — Hostinger নিজেই ডায়নামিক `PORT` ইনজেক্ট করে দেয়।
 5. **Environment Variables** সেকশনে নিচের ভেরিয়েবলগুলো যোগ করুন:
    ```env
    DATABASE_URL="file:./dev.db"
@@ -44,8 +45,11 @@
    RESEND_API_KEY=""
    MAIL_FROM="Habbito BD <orders@habbitobd.com>"
    ```
-   *(নোট: `AUTH_SECRET` তৈরির জন্য যেকোনো টার্মিনালে `openssl rand -base64 32` অথবা Node দিয়ে র‍্যান্ডম কী বানাতে পারেন।)*
-6. **Deploy** চাপুন। বিল্ড শেষ হলে `https://demo.habbitobd.com` এবং `https://demo.habbitobd.com/api/health` চেক করুন।
+6. **Deploy** চাপুন।
+   - প্রজেক্টে `prisma`, `tsx`, `typescript`, ও `tailwindcss` `dependencies`-এ রাখা হয়েছে, আর `scripts/start-prod.mjs` সার্ভার স্টার্ট হওয়ার সাথে সাথেই খালি থাকলে SQLite টেবিল ও ১৬টি ডেমো প্রোডাক্ট স্বয়ংক্রিয়ভাবে সিড করে `next start` চালু করবে।
+   - লাইভ হলে `https://demo.habbitobd.com` ও `https://demo.habbitobd.com/api/health` চেক করুন।
+
+> **SQLite ও রি-ডেপ্লয় সতর্কতা (Managed Node.js Web App):** ডেমো (`demo.habbitobd.com`) হিসেবে SQLite সম্পূর্ণ জিরো-কনফিগভাবে কাজ করবে। তবে Managed Node.js Web App-এ প্রতিবার নতুন করে কোড রি-ডেপ্লয় করলে কন্টেইনার ফাইল (`dev.db` ও নতুন আপলোডেড ছবি) রিসেট হতে পারে—তাই টেস্ট অর্ডার/ডাটা রাখতে চাইলে রি-ডেপ্লয়ের আগে **Admin → System & Backup → Download JSON Backup** ডাউনলোড করে রাখবেন (এবং ভবিষ্যতে স্থায়ী প্রোডাকশনের জন্য PostgreSQL/MySQL বা Hostinger VPS ব্যবহার করা সবচেয়ে ভালো)।
 
 ---
 

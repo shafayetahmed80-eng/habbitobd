@@ -10,7 +10,7 @@
     "postinstall": "prisma generate",
     "dev": "next dev",
     "build": "prisma generate && prisma db push && tsx prisma/seed-if-empty.ts && next build",
-    "start": "next start",
+    "start": "node scripts/start-prod.mjs",
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
@@ -19,23 +19,23 @@
   },
   "dependencies": {
     "@prisma/client": "6.19.3",
+    "@tailwindcss/postcss": "^4.1.8",
     "bcryptjs": "^3.0.2",
     "jose": "^6.0.11",
     "lucide-react": "^0.511.0",
     "next": "^16.4.6",
+    "prisma": "6.19.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.8",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.3",
-    "prisma": "6.19.3",
-    "tailwindcss": "^4.1.8",
-    "tsx": "^4.20.3",
-    "typescript": "^5.8.3"
+    "@types/react-dom": "^19.1.3"
   }
 }
