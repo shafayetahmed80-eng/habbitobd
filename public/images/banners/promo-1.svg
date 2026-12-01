@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <defs>
+    <linearGradient id="pbg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6f3ee" />
+      <stop offset="100%" stop-color="#ebe5dc" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" fill="url(#pbg1)" />
+  <g transform="translate(360, 40)">
+    <!-- Craft card stack -->
+    <rect x="35" y="40" width="210" height="160" rx="8" fill="#ffffff" opacity="0.88" transform="rotate(6 140 120)" />
+    <rect x="20" y="25" width="210" height="160" rx="8" fill="#dfd5c7" transform="rotate(-4 125 105)" />
+    <!-- Pencils -->
+    <g transform="translate(10, 185) rotate(-22)">
+      <rect x="0" y="0" width="220" height="14" rx="3" fill="#d4ac79" />
+      <polygon points="220,0 242,7 220,14" fill="#efd8b8" />
+      <polygon points="234,4.5 242,7 234,9.5" fill="#2d2926" />
+    </g>
+    <g transform="translate(35, 222) rotate(-14)">
+      <rect x="0" y="0" width="205" height="14" rx="3" fill="#b78556" />
+      <polygon points="205,0 227,7 205,14" fill="#efd8b8" />
+      <polygon points="219,4.5 227,7 219,9.5" fill="#2d2926" />
+    </g>
+    <!-- Gold Craft Ring -->
+    <circle cx="195" cy="95" r="34" fill="none" stroke="#c39a4f" stroke-width="8" />
+  </g>
+</svg>

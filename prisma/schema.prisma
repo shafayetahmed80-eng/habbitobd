@@ -1,0 +1,428 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model StoreSetting {
+  id                    String   @id @default("default")
+  brandName             String   @default("VELORA")
+  brandTagline          String   @default("Minimal Lifestyle & Craft Store")
+  announcementText      String   @default("New season minimal essentials — save up to 35% on handcrafted pieces")
+  announcementLinkText  String   @default("Shop now")
+  announcementLinkUrl   String   @default("/shop?filter=on-sale")
+  primaryColor          String   @default("#d51243")
+  hotline               String   @default("+880 1711-004820")
+  email                 String   @default("hello@velorastore.com")
+  address               String   @default("House 24, Road 11, Banani, Dhaka 1213")
+  footerAbout           String   @default("Curated minimal lifestyle goods, handcrafted wooden decor, everyday fashion, and thoughtful gifts crafted for modern living.")
+  copyrightText         String   @default("© 2026 VELORA. All rights reserved. 100% Independent Store.")
+  defaultCurrency       String   @default("BDT")
+  usdToBdtRate          Float    @default(120)
+  freeShippingThreshold Float    @default(100)
+  shippingFeeUsd        Float    @default(4)
+  taxRatePercent        Float    @default(0)
+  enableReturns         Boolean  @default(true)
+  socialHandle          String   @default("@velora.studio")
+  socialLinksJson       String   @default("{}")
+  headerStyle           String   @default("collapsed") // collapsed | default | centered-logo
+  footerTheme           String   @default("light") // light | dark
+  gaMeasurementId       String?
+  enableCookieBanner    Boolean  @default(true)
+  enableSalePopup       Boolean  @default(true)
+  enableNewsletterPopup Boolean  @default(true)
+  themeOptionsJson      String   @default("{}")
+  customCss             String   @default("")
+  updatedAt             DateTime @updatedAt
+}
+
+model User {
+  id                String         @id @default(cuid())
+  name              String
+  email             String         @unique
+  passwordHash      String
+  phone             String?
+  role              String         @default("CUSTOMER") // ADMIN | CUSTOMER
+  avatar            String?
+  resetTokenHash    String?
+  resetTokenExpires DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  addresses         Address[]
+  orders            Order[]
+  reviews           Review[]
+  wishlist          WishlistItem[]
+}
+
+model Address {
+  id         String  @id @default(cuid())
+  userId     String
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label      String  @default("Home")
+  fullName   String
+  phone      String
+  street     String
+  city       String
+  district   String
+  postalCode String?
+  country    String  @default("Bangladesh")
+  isDefault  Boolean @default(false)
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String?
+  iconName    String     @default("Package")
+  imageUrl    String?
+  parentId    String?
+  parent      Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Category[] @relation("CategoryTree")
+  isFeatured  Boolean    @default(true)
+  sortOrder   Int        @default(0)
+  createdAt   DateTime   @default(now())
+  products    Product[]
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  logoUrl   String?
+  website   String?
+  createdAt DateTime  @default(now())
+  products  Product[]
+}
+
+model Product {
+  id               String          @id @default(cuid())
+  name             String
+  slug             String          @unique
+  sku              String          @unique
+  shortDescription String
+  description      String
+  priceUsd         Float
+  salePriceUsd     Float?
+  stock            Int             @default(25)
+  isFeatured       Boolean         @default(false)
+  isTrending       Boolean         @default(false)
+  isHot            Boolean         @default(false)
+  badgeText        String?
+  primaryImage     String
+  secondaryImage   String?
+  galleryImages    String          @default("[]")
+  colorsJson       String          @default("[]")
+  sizesJson        String          @default("[]")
+  specsJson        String          @default("[]")
+  variantMatrixJson String         @default("[]")
+  collectionTag    String          @default("Standard")
+  crossSaleIds     String          @default("[]")
+  tagsCsv          String          @default("")
+  videoUrl         String?
+  addOnOptionsJson String          @default("[]")
+  isDigital        Boolean         @default(false)
+  digitalFileUrl   String?
+  status           String          @default("PUBLISHED") // PUBLISHED | DRAFT
+  categoryId       String
+  category         Category        @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  brandId          String?
+  brand            Brand?          @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  reviews          Review[]
+  orderItems       OrderItem[]
+  flashSaleItems   FlashSaleItem[]
+  wishlistItems    WishlistItem[]
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  authorName  String
+  authorEmail String?
+  rating      Int
+  comment     String
+  ownerReply  String?
+  repliedAt   DateTime?
+  isApproved  Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model FlashSale {
+  id        String          @id @default(cuid())
+  title     String
+  subtitle  String?
+  endsAt    DateTime
+  isActive  Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  items     FlashSaleItem[]
+}
+
+model FlashSaleItem {
+  id            String    @id @default(cuid())
+  flashSaleId   String
+  flashSale     FlashSale @relation(fields: [flashSaleId], references: [id], onDelete: Cascade)
+  productId     String
+  product       Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  dealPriceUsd  Float
+  totalQuantity Int       @default(50)
+  soldCount     Int       @default(18)
+}
+
+model HeroSlide {
+  id            String  @id @default(cuid())
+  subtitle      String
+  title         String
+  highlightWord String
+  ctaText       String  @default("Shop Now")
+  ctaUrl        String  @default("/shop")
+  imageUrl      String
+  sortOrder     Int     @default(0)
+  isActive      Boolean @default(true)
+}
+
+model PromoBanner {
+  id        String  @id @default(cuid())
+  tag       String
+  title     String
+  ctaUrl    String  @default("/shop")
+  imageUrl  String
+  placement String  @default("HERO_SIDE") // HERO_SIDE | MID_BANNER
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+}
+
+model Coupon {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  type        String    @default("PERCENT") // PERCENT | FIXED_USD
+  value       Float
+  minOrderUsd Float     @default(0)
+  usageLimit  Int?
+  usedCount   Int       @default(0)
+  expiresAt   DateTime?
+  autoApply   Boolean   @default(false)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model Order {
+  id               String      @id @default(cuid())
+  orderNumber      String      @unique
+  userId           String?
+  user             User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  shippingAddress  String
+  shippingCity     String
+  shippingDistrict String
+  shippingPostal   String?
+  notes            String?
+  currency         String      @default("BDT")
+  exchangeRate     Float       @default(120)
+  subtotalUsd      Float
+  discountUsd      Float          @default(0)
+  taxUsd           Float          @default(0)
+  shippingUsd      Float          @default(0)
+  totalUsd         Float
+  shippingMethod   String         @default("Standard Delivery")
+  couponCode       String?
+  paymentMethod    String         @default("COD") // COD | BKASH | NAGAD | CARD
+  paymentStatus    String         @default("PENDING") // PENDING | PAID | FAILED
+  paymentTxId      String?
+  paymentProofUrl  String?
+  orderStatus      String         @default("PENDING") // PENDING | CONFIRMED | PROCESSING | SHIPPED | DELIVERED | CANCELLED
+  trackingNote     String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  items            OrderItem[]
+  history          OrderHistory[]
+  returns          OrderReturn[]
+}
+
+model OrderItem {
+  id            String   @id @default(cuid())
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId     String?
+  product       Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName   String
+  productImage  String
+  selectedColor String?
+  selectedSize  String?
+  selectedAddOns String?
+  quantity      Int
+  unitPriceUsd  Float
+  totalPriceUsd Float
+}
+
+model BlogPost {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  category    String
+  excerpt     String
+  content     String
+  coverImage  String
+  authorName  String        @default("Velora Editorial")
+  isPublished Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  comments    BlogComment[]
+}
+
+model BlogComment {
+  id         String   @id @default(cuid())
+  postId     String
+  post       BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorName String
+  comment    String
+  createdAt  DateTime @default(now())
+}
+
+model FaqItem {
+  id        String @id @default(cuid())
+  category  String
+  question  String
+  answer    String
+  sortOrder Int    @default(0)
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model GalleryPost {
+  id        String @id @default(cuid())
+  imageUrl  String
+  caption   String
+  linkUrl   String @default("/shop")
+  sortOrder Int    @default(0)
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String   @default("Verified Buyer")
+  city      String   @default("Dhaka")
+  quote     String
+  rating    Int      @default(5)
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  bio       String
+  avatarUrl String   @default("/images/blog/blog-3.svg")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model StoreLocation {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  city      String
+  phone     String
+  hours     String
+  imageUrl  String   @default("/images/blog/blog-1.svg")
+  mapQuery  String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorEmail String
+  action     String
+  entity     String
+  entityId   String?
+  details    String
+  createdAt  DateTime @default(now())
+}
+
+model ShippingZone {
+  id            String  @id @default(cuid())
+  name          String
+  districtsCsv  String  @default("*") // comma-separated district names or "*" for all
+  feeUsd        Float   @default(1)
+  freeAboveUsd  Float   @default(100)
+  estimatedDays String  @default("2-4 business days")
+  isActive      Boolean @default(true)
+  sortOrder     Int     @default(0)
+}
+
+model OrderHistory {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  action      String
+  description String
+  createdBy   String   @default("System")
+  createdAt   DateTime @default(now())
+}
+
+model OrderReturn {
+  id            String   @id @default(cuid())
+  returnNumber  String   @unique
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  customerName  String
+  customerEmail String
+  reason        String
+  notes         String?
+  itemsJson     String   @default("[]")
+  status        String   @default("PENDING") // PENDING | APPROVED | COMPLETED | REJECTED
+  refundUsd     Float    @default(0)
+  adminNote     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model AbandonedCart {
+  id            String   @id @default(cuid())
+  sessionEmail  String   @unique
+  customerName  String?
+  customerPhone String?
+  itemsJson     String   @default("[]")
+  subtotalUsd   Float    @default(0)
+  itemCount     Int      @default(0)
+  recovered     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

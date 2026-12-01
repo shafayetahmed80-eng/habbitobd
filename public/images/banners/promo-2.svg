@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <defs>
+    <linearGradient id="pbg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f2ec" />
+      <stop offset="100%" stop-color="#eadfd3" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" fill="url(#pbg2)" />
+  <g transform="translate(390, 45)">
+    <!-- Spoons sticking out -->
+    <g transform="rotate(-14 70 150)">
+      <ellipse cx="70" cy="40" rx="22" ry="34" fill="#b47b49" />
+      <rect x="63" y="68" width="14" height="130" rx="6" fill="#a16a3b" />
+    </g>
+    <g transform="rotate(8 115 150)">
+      <rect x="92" y="18" width="42" height="58" rx="10" fill="#c79260" />
+      <rect x="106" y="72" width="14" height="125" rx="6" fill="#b8804f" />
+    </g>
+    <g transform="rotate(24 148 160)">
+      <ellipse cx="145" cy="45" rx="18" ry="28" fill="#8f5a30" />
+      <rect x="139" y="68" width="12" height="120" rx="5" fill="#814e27" />
+    </g>
+    <!-- Ceramic Crock -->
+    <rect x="35" y="140" width="148" height="145" rx="20" fill="#fcfaf7" />
+    <rect x="35" y="140" width="148" height="22" rx="8" fill="#efe9e0" />
+  </g>
+</svg>

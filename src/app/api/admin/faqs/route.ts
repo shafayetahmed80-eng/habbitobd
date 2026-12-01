@@ -1,0 +1,47 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/auth";
+
+export async function GET() {
+  const admin = await requireAdmin();
+  if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const faqs = await prisma.faqItem.findMany({
+    orderBy: [{ sortOrder: "asc" }, { category: "asc" }],
+  });
+  return NextResponse.json({ faqs });
+}
+
+const faqSchema = z.object({
+  category: z.string().min(2).max(80),
+  question: z.string().min(4).max(300),
+  answer: z.string().min(4).max(2000),
+  sortOrder: z.number().int().default(0),
+});
+
+export async function POST(req: NextRequest) {
+  const admin = await requireAdmin();
+  if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const body = await req.json().catch(() => null);
+  const parsed = faqSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid FAQ fields" }, { status: 400 });
+  }
+
+  const faq = await prisma.faqItem.create({ data: parsed.data });
+  return NextResponse.json({ faq }, { status: 201 });
+}
+
+export async function DELETE(req: NextRequest) {
+  const admin = await requireAdmin();
+  if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const { searchParams } = new URL(req.url);
+  const id = searchParams.get("id");
+  if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
+
+  await prisma.faqItem.delete({ where: { id } });
+  return NextResponse.json({ ok: true });
+}

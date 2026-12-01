@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# database
+/prisma/*.db
+/prisma/*.db-journal
+
+# env
+.env
+.env*.local
+
+# uploads & logs
+/public/uploads/*
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# reference archive kept locally
+*.zip

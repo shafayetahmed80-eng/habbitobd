@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#fafafa" />
+      <stop offset="100%" stop-color="#f2f2f2" />
+    </radialGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.14" />
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="oakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3c59e" />
+      <stop offset="50%" stop-color="#cfa576" />
+      <stop offset="100%" stop-color="#b58352" />
+    </linearGradient>
+    <linearGradient id="walnutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5f41" />
+      <stop offset="50%" stop-color="#69442d" />
+      <stop offset="100%" stop-color="#482c1c" />
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f1f1" />
+      <stop offset="45%" stop-color="#cfcfcf" />
+      <stop offset="100%" stop-color="#9e9e9e" />
+    </linearGradient>
+    <linearGradient id="cognacGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b5673b" />
+      <stop offset="55%" stop-color="#8d4924" />
+      <stop offset="100%" stop-color="#5e2e14" />
+    </linearGradient>
+  </defs>
+
+  <defs>
+    <linearGradient id="amberGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b4d16" />
+      <stop offset="45%" stop-color="#c37b31" />
+      <stop offset="100%" stop-color="#6b370b" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#studioBg)" />
+  <ellipse cx="235" cy="468" rx="80" ry="15" fill="url(#floorShadow)" />
+  <ellipse cx="380" cy="472" rx="95" ry="16" fill="url(#floorShadow)" />
+  <!-- Amber Serum Dropper -->
+  <g transform="translate(175, 130)">
+    <rect x="44" y="0" width="32" height="44" rx="14" fill="#1e1c1a" />
+    <rect x="36" y="40" width="48" height="24" rx="4" fill="#3a3633" />
+    <path d="M36,64 L84,64 L106,105 L106,320 C106,332 14,332 14,320 L14,105 Z" fill="url(#amberGlass)" />
+    <rect x="26" y="138" width="68" height="122" rx="4" fill="#fbf9f6" />
+    <rect x="40" y="166" width="40" height="5" rx="2.5" fill="#23201e" />
+    <rect x="46" y="182" width="28" height="3.5" rx="1.5" fill="#d51243" />
+  </g>
+  <!-- Cream Jar -->
+  <g transform="translate(300, 325)">
+    <rect x="18" y="0" width="134" height="30" rx="8" fill="#272422" />
+    <rect x="10" y="28" width="150" height="114" rx="18" fill="#f3eee6" stroke="#ded6c9" />
+    <rect x="34" y="54" width="102" height="60" rx="4" fill="#ffffff" />
+    <rect x="52" y="76" width="66" height="4.5" rx="2" fill="#272422" />
+    <rect x="64" y="90" width="42" height="3.5" rx="1.5" fill="#8b8378" />
+  </g>
+</svg>

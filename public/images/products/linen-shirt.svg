@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#fafafa" />
+      <stop offset="100%" stop-color="#f2f2f2" />
+    </radialGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.14" />
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="oakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3c59e" />
+      <stop offset="50%" stop-color="#cfa576" />
+      <stop offset="100%" stop-color="#b58352" />
+    </linearGradient>
+    <linearGradient id="walnutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5f41" />
+      <stop offset="50%" stop-color="#69442d" />
+      <stop offset="100%" stop-color="#482c1c" />
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f1f1" />
+      <stop offset="45%" stop-color="#cfcfcf" />
+      <stop offset="100%" stop-color="#9e9e9e" />
+    </linearGradient>
+    <linearGradient id="cognacGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b5673b" />
+      <stop offset="55%" stop-color="#8d4924" />
+      <stop offset="100%" stop-color="#5e2e14" />
+    </linearGradient>
+  </defs>
+
+  <defs>
+    <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#f7f6f4" />
+      <rect width="4" height="14" fill="#898c93" opacity="0.55" />
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#studioBg)" />
+  <ellipse cx="300" cy="495" rx="145" ry="18" fill="url(#floorShadow)" />
+  <g transform="translate(105, 95)">
+    <path d="M98,46 L16,184 L58,210 L112,120 Z" fill="url(#stripes)" stroke="#d9d8d5" />
+    <path d="M292,46 L374,184 L332,210 L278,120 Z" fill="url(#stripes)" stroke="#d9d8d5" />
+    <path d="M98,46 L148,26 L195,48 L242,26 L292,46 L298,376 Q195,392 92,376 Z" fill="url(#stripes)" stroke="#d9d8d5" />
+    <!-- Collar -->
+    <polygon points="148,26 195,72 162,74" fill="#ffffff" stroke="#d5d3ce" />
+    <polygon points="242,26 195,72 228,74" fill="#ffffff" stroke="#d5d3ce" />
+    <line x1="195" y1="70" x2="195" y2="380" stroke="#cfceca" stroke-width="2" />
+    <circle cx="195" cy="108" r="4.5" fill="#ffffff" stroke="#b9b7b2" />
+    <circle cx="195" cy="166" r="4.5" fill="#ffffff" stroke="#b9b7b2" />
+    <circle cx="195" cy="224" r="4.5" fill="#ffffff" stroke="#b9b7b2" />
+    <circle cx="195" cy="282" r="4.5" fill="#ffffff" stroke="#b9b7b2" />
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#fafafa" />
+      <stop offset="100%" stop-color="#f2f2f2" />
+    </radialGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.14" />
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="oakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3c59e" />
+      <stop offset="50%" stop-color="#cfa576" />
+      <stop offset="100%" stop-color="#b58352" />
+    </linearGradient>
+    <linearGradient id="walnutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5f41" />
+      <stop offset="50%" stop-color="#69442d" />
+      <stop offset="100%" stop-color="#482c1c" />
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f1f1" />
+      <stop offset="45%" stop-color="#cfcfcf" />
+      <stop offset="100%" stop-color="#9e9e9e" />
+    </linearGradient>
+    <linearGradient id="cognacGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b5673b" />
+      <stop offset="55%" stop-color="#8d4924" />
+      <stop offset="100%" stop-color="#5e2e14" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#studioBg)" />
+  <ellipse cx="300" cy="455" rx="195" ry="22" fill="url(#floorShadow)" />
+  <g transform="translate(105, 160)">
+    <!-- Handles -->
+    <path d="M120,65 C120,-20 270,-20 270,65" fill="none" stroke="#6f3618" stroke-width="16" stroke-linecap="round" />
+    <!-- Bag Body -->
+    <rect x="10" y="60" width="370" height="215" rx="46" fill="url(#cognacGrad)" />
+    <!-- Side Vertical Straps -->
+    <rect x="102" y="60" width="22" height="215" rx="4" fill="#6b3417" />
+    <rect x="266" y="60" width="22" height="215" rx="4" fill="#6b3417" />
+    <!-- Brass Buckles -->
+    <rect x="98" y="135" width="30" height="22" rx="4" fill="#d9b25f" />
+    <rect x="262" y="135" width="30" height="22" rx="4" fill="#d9b25f" />
+    <!-- Luggage Tag -->
+    <rect x="305" y="102" width="26" height="58" rx="6" fill="#a2552b" stroke="#d9b25f" stroke-width="2" />
+  </g>
+</svg>
