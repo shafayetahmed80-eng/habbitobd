@@ -9,7 +9,7 @@
   "scripts": {
     "postinstall": "prisma generate",
     "dev": "next dev",
-    "build": "prisma generate && prisma db push && tsx prisma/seed-if-empty.ts && next build",
+    "build": "prisma generate && prisma db push && tsx prisma/seed-if-empty.ts && next build --webpack",
     "start": "node scripts/start-prod.mjs",
     "lint": "next lint",
     "db:push": "prisma db push",
@@ -18,6 +18,7 @@
     "db:reset": "prisma db push --force-reset && tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@next/swc-wasm-nodejs": "^16.4.6",
     "@prisma/client": "6.19.3",
     "@tailwindcss/postcss": "^4.1.8",
     "bcryptjs": "^3.0.2",
