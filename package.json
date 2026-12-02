@@ -9,7 +9,7 @@
   "scripts": {
     "postinstall": "prisma generate",
     "dev": "next dev",
-    "build": "prisma generate && prisma db push && tsx prisma/seed-if-empty.ts && next build --webpack",
+    "build": "prisma generate && prisma db push && tsx prisma/seed-if-empty.ts && next build --webpack && node scripts/stage-runtime-db.mjs",
     "start": "node scripts/start-prod.mjs",
     "lint": "next lint",
     "db:push": "prisma db push",
