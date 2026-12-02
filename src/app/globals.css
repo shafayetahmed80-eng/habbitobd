@@ -124,9 +124,19 @@
 }
 
 .habbito-hanger-pivot {
-  transform-origin: 50% 6px;
+  transform-origin: 50% 10px;
+  transform-style: preserve-3d;
   will-change: transform;
   backface-visibility: hidden;
+}
+
+.habbito-rack-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.habbito-rack-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .habbito-hud-card,

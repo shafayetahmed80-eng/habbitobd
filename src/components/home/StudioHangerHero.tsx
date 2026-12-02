@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  GripHorizontal,
   Heart,
   Moon,
   Sparkles,
@@ -15,39 +16,82 @@ import {
 import { useStore } from "@/context/StoreContext";
 import type { ProductDTO } from "@/lib/types";
 
+const MAX_RACK_ITEMS = 12;
+
 const RACK_CUTOUT_BY_SKU: Record<string, string> = {
-  "HBT-AW-001": "/images/habbito/rack/rack-acid-black-orbit.png",
-  "HBT-WD-005": "/images/habbito/rack/rack-hoodie-contrast-charcoal.png",
-  "HBT-SH-009": "/images/habbito/rack/rack-shirt-olive-cuban.png",
-  "HBT-OS-004": "/images/habbito/rack/rack-white-habbito-tee.png",
-  "HBT-AW-002": "/images/habbito/rack/rack-acid-navy-slate.png",
-  "HBT-AW-003": "/images/habbito/rack/rack-acid-peace-black.png",
+  "HBT-AW-001": "/images/habbito/rack/rack-acid-black-orbit.webp",
+  "HBT-WD-005": "/images/habbito/rack/rack-hoodie-contrast-charcoal.webp",
+  "HBT-OS-004": "/images/habbito/rack/rack-white-club-tee.webp",
+  "HBT-SH-009": "/images/habbito/rack/rack-shirt-olive-cuban.webp",
+  "HBT-WD-006": "/images/habbito/rack/rack-hoodie-maroon.webp",
+  "HBT-AW-002": "/images/habbito/rack/rack-acid-navy-slate.webp",
+  "HBT-PL-011": "/images/habbito/rack/rack-polo-olive.webp",
+  "HBT-RG-007": "/images/habbito/rack/rack-black-script-tee.webp",
+  "HBT-SH-010": "/images/habbito/rack/rack-shirt-indigo-oxford.webp",
+  "HBT-AW-003": "/images/habbito/rack/rack-acid-peace-black.webp",
+  "HBT-WN-014": "/images/habbito/rack/rack-sweatshirt-black.webp",
+  "HBT-PP-008": "/images/habbito/rack/rack-pants-piphen-black.webp",
 };
 
 const RACK_CUTOUT_BY_IMG: Record<string, string> = {
   "/images/habbito/products/habitto-acid-wash-1.png":
-    "/images/habbito/rack/rack-acid-black-orbit.png",
+    "/images/habbito/rack/rack-acid-black-orbit.webp",
   "/images/habbito/products/habitto-acid-wash-2.png":
-    "/images/habbito/rack/rack-acid-navy-slate.png",
+    "/images/habbito/rack/rack-acid-navy-slate.webp",
   "/images/habbito/products/habitto-acid-wash-3.png":
-    "/images/habbito/rack/rack-acid-peace-black.png",
+    "/images/habbito/rack/rack-acid-peace-black.webp",
   "/images/habbito/products/habitto-white-oversize-1.png":
-    "/images/habbito/rack/rack-white-club-tee.png",
+    "/images/habbito/rack/rack-white-club-tee.webp",
   "/images/habbito/products/habitto-white-oversize-2.png":
-    "/images/habbito/rack/rack-white-habbito-tee.png",
+    "/images/habbito/rack/rack-white-club-tee.webp",
   "/images/habbito/products/hbt-hoodie-charcoal.jpg":
-    "/images/habbito/rack/rack-hoodie-contrast-charcoal.png",
+    "/images/habbito/rack/rack-hoodie-contrast-charcoal.webp",
+  "/images/habbito/products/hbt-hoodie-maroon.jpg":
+    "/images/habbito/rack/rack-hoodie-maroon.webp",
   "/images/habbito/products/hbt-cuban-olive.jpg":
-    "/images/habbito/rack/rack-shirt-olive-cuban.png",
+    "/images/habbito/rack/rack-shirt-olive-cuban.webp",
+  "/images/habbito/products/hbt-polo-olive.jpg":
+    "/images/habbito/rack/rack-polo-olive.webp",
+  "/images/habbito/products/habitto-streetwear-shoot-3.jpg":
+    "/images/habbito/rack/rack-black-script-tee.webp",
+  "/images/habbito/products/hbt-oxford-blue.jpg":
+    "/images/habbito/rack/rack-shirt-indigo-oxford.webp",
+  "/images/habbito/products/hbt-sweatshirt-black.jpg":
+    "/images/habbito/rack/rack-sweatshirt-black.webp",
+  "/images/habbito/products/habitto-streetwear-shoot-2.jpg":
+    "/images/habbito/rack/rack-pants-piphen-black.webp",
 };
 
+// Fabric-weight inertia multipliers (heavier winter fleece swings slower than airy shirts/tees)
+const GARMENT_MASS_BY_SKU: Record<string, number> = {
+  "HBT-WD-005": 1.38,
+  "HBT-WD-006": 1.38,
+  "HBT-WN-014": 1.3,
+  "HBT-PP-008": 1.18,
+  "HBT-SH-010": 1.08,
+  "HBT-PL-011": 0.92,
+  "HBT-OS-004": 0.88,
+  "HBT-RG-007": 0.88,
+  "HBT-AW-001": 0.86,
+  "HBT-AW-002": 0.86,
+  "HBT-AW-003": 0.86,
+  "HBT-SH-009": 0.78,
+};
+
+// Alternating showroom color & silhouette visual-merchandising sequence
 const PREFERRED_SKU_ORDER = [
-  "HBT-AW-001",
-  "HBT-WD-005",
-  "HBT-OS-004",
-  "HBT-SH-009",
-  "HBT-AW-002",
-  "HBT-AW-003",
+  "HBT-AW-001", // 01 Washed Black Orbit Tee
+  "HBT-WD-005", // 02 Charcoal Contrast Stitch Hoodie
+  "HBT-OS-004", // 03 Warm Cream Studio Club Tee
+  "HBT-SH-009", // 04 Olive Moss Cuban Shirt
+  "HBT-WD-006", // 05 Deep Maroon Pullover Hoodie
+  "HBT-AW-002", // 06 Slate Navy Acid Wash Tee
+  "HBT-PL-011", // 07 Forest Olive Smart Pique Polo
+  "HBT-RG-007", // 08 Jet Black Brush-Script Tee
+  "HBT-SH-010", // 09 Washed Indigo Oxford Button-Up
+  "HBT-AW-003", // 10 Peace Black Acid Wash Tee
+  "HBT-WN-014", // 11 Charcoal Brushed Fleece Crewneck
+  "HBT-PP-008", // 12 Black Contrast-Piping Sweatpants (Clip Hanger)
 ];
 
 type RackFilter = "all" | "acid-wash" | "winter" | "tops";
@@ -59,6 +103,33 @@ interface HangerPhysicsBody {
   liftVel: number;
   shiftX: number;
   shiftVel: number;
+  tiltY: number;
+  tiltVel: number;
+}
+
+function pad2(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+function matchesFilter(p: ProductDTO, f: RackFilter): boolean {
+  if (f === "all") return true;
+  const hay = `${p.sku} ${p.name} ${p.categorySlug} ${p.tags.join(" ")}`.toLowerCase();
+  if (f === "acid-wash") return hay.includes("acid");
+  if (f === "winter") {
+    return (
+      p.categorySlug === "winter-hoodies" ||
+      hay.includes("hoodie") ||
+      hay.includes("sweatshirt") ||
+      hay.includes("winter")
+    );
+  }
+  if (f === "tops") {
+    return (
+      p.categorySlug === "shirts-polos" ||
+      p.categorySlug === "oversized-tees"
+    );
+  }
+  return true;
 }
 
 export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
@@ -79,6 +150,9 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>("L");
   const [selectedColor, setSelectedColor] = useState<string>("");
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [isDraggingRail, setIsDraggingRail] = useState(false);
 
   // DOM refs for 60/120fps rAF compositor-only spring-damper physics
   const railRowRef = useRef<HTMLDivElement>(null);
@@ -87,6 +161,22 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pivotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const shadowRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const dragStateRef = useRef<{
+    pointerDown: boolean;
+    pointerId: number;
+    startX: number;
+    startScrollLeft: number;
+    movedPx: number;
+    lastDragX: number;
+  }>({
+    pointerDown: false,
+    pointerId: -1,
+    startX: 0,
+    startScrollLeft: 0,
+    movedPx: 0,
+    lastDragX: 0,
+  });
 
   const physicsRef = useRef<{
     bodies: HangerPhysicsBody[];
@@ -110,21 +200,24 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
     setStudioDark(to.heroStudioTheme === "obsidian-dark");
   }, [to.heroStudioTheme]);
 
-  // Curate New Arrival / Studio Rack items from live database products
+  // Curate up to 12 Studio Rack items from live database products
   const rackCatalog = useMemo(() => {
     const rackTagged = products.filter(
       (p) =>
+        Boolean(RACK_CUTOUT_BY_SKU[p.sku]) ||
+        Boolean(RACK_CUTOUT_BY_IMG[p.primaryImage]) ||
         p.collectionTag?.toLowerCase() === "studio rack" ||
-        p.tags.includes("hanger-hero") ||
-        Boolean(RACK_CUTOUT_BY_SKU[p.sku])
+        p.tags.includes("hanger-hero")
     );
     const pool =
-      rackTagged.length >= 4
+      rackTagged.length >= 6
         ? rackTagged
-        : products.filter((p) => p.isFeatured).slice(0, 6);
-    const base = pool.length > 0 ? pool : products.slice(0, 6);
+        : [
+            ...rackTagged,
+            ...products.filter((p) => !rackTagged.some((r) => r.id === p.id)),
+          ];
 
-    return [...base]
+    return [...pool]
       .sort((a, b) => {
         const ia = PREFERRED_SKU_ORDER.indexOf(a.sku);
         const ib = PREFERRED_SKU_ORDER.indexOf(b.sku);
@@ -133,8 +226,18 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
         if (ib !== -1) return 1;
         return 0;
       })
-      .slice(0, 6);
+      .slice(0, MAX_RACK_ITEMS);
   }, [products]);
+
+  const filterCounts = useMemo(
+    () => ({
+      all: rackCatalog.length,
+      "acid-wash": rackCatalog.filter((p) => matchesFilter(p, "acid-wash")).length,
+      winter: rackCatalog.filter((p) => matchesFilter(p, "winter")).length,
+      tops: rackCatalog.filter((p) => matchesFilter(p, "tops")).length,
+    }),
+    [rackCatalog]
+  );
 
   // Preload secondary model look images so HUD swap never stutters
   useEffect(() => {
@@ -149,24 +252,67 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
 
   const filteredRack = useMemo(() => {
     if (filter === "all") return rackCatalog;
-    const subset = rackCatalog.filter((p) => {
-      const hay = `${p.name} ${p.categorySlug} ${p.tags.join(" ")}`.toLowerCase();
-      if (filter === "acid-wash") return hay.includes("acid");
-      if (filter === "winter")
-        return hay.includes("winter") || hay.includes("hoodie");
-      if (filter === "tops")
-        return (
-          hay.includes("shirt") ||
-          hay.includes("oversize") ||
-          hay.includes("white")
-        );
-      return true;
-    });
+    const subset = rackCatalog.filter((p) => matchesFilter(p, filter));
     return subset.length > 0 ? subset : rackCatalog;
   }, [rackCatalog, filter]);
 
   const safeIdx = activeIndex < filteredRack.length ? activeIndex : 0;
   const activeProduct = filteredRack[safeIdx] ?? filteredRack[0] ?? null;
+
+  const syncScrollIndicators = useCallback(() => {
+    const rail = railRowRef.current;
+    if (!rail) return;
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    setCanScrollLeft(rail.scrollLeft > 8);
+    setCanScrollRight(rail.scrollLeft < maxScroll - 8);
+  }, []);
+
+  useEffect(() => {
+    syncScrollIndicators();
+    const onResize = () => syncScrollIndicators();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [filteredRack.length, syncScrollIndicators]);
+
+  const scrollSlotIntoRackView = useCallback(
+    (idx: number, mode: "center" | "edge-nudge") => {
+      const rail = railRowRef.current;
+      const slot = slotRefs.current[idx];
+      if (!rail || !slot) return;
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      if (maxScroll <= 4) return;
+
+      const slotCenter = slot.offsetLeft + slot.offsetWidth / 2;
+      if (mode === "center") {
+        const target = Math.max(
+          0,
+          Math.min(maxScroll, slotCenter - rail.clientWidth / 2)
+        );
+        rail.scrollTo({ left: target, behavior: "smooth" });
+        return;
+      }
+
+      // Edge-nudge on hover: only glide if hovered garment is partially clipped near stand uprights
+      const visLeft = slot.offsetLeft - rail.scrollLeft;
+      const visRight = visLeft + slot.offsetWidth;
+      const margin = 42;
+      if (visLeft < margin) {
+        rail.scrollTo({
+          left: Math.max(0, slot.offsetLeft - margin - 24),
+          behavior: "smooth",
+        });
+      } else if (visRight > rail.clientWidth - margin) {
+        rail.scrollTo({
+          left: Math.min(
+            maxScroll,
+            slot.offsetLeft + slot.offsetWidth - rail.clientWidth + margin + 24
+          ),
+          behavior: "smooth",
+        });
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     if (!activeProduct) return;
@@ -184,29 +330,43 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
     setSelectedColor(activeProduct.colors[0]?.name ?? "");
   }, [activeProduct]);
 
-  // Inject velocity-aware physical impulse whenever active item changes
-  const selectSlot = useCallback((idx: number, impulseDir?: number) => {
-    const ph = physicsRef.current;
-    setActiveIndex((prev) => {
-      if (prev === idx) return prev;
-      const body = ph.bodies[idx];
-      if (body) {
-        const dir =
-          impulseDir !== undefined && impulseDir !== 0
-            ? impulseDir
-            : idx > prev
-            ? 1
-            : -1;
-        const speedBoost = Math.min(26, Math.abs(ph.cursorVx) * 18);
-        body.angVel += dir * (28 + speedBoost);
-        // Subtle sympathetic breeze nudge to adjacent garments as hanger swings forward
-        if (ph.bodies[idx - 1]) ph.bodies[idx - 1].angVel -= dir * 10;
-        if (ph.bodies[idx + 1]) ph.bodies[idx + 1].angVel += dir * 10;
+  // Inject velocity-aware & fabric-mass-aware physical impulse whenever active item changes
+  const selectSlot = useCallback(
+    (
+      idx: number,
+      opts?: { impulseDir?: number; scrollMode?: "center" | "edge-nudge" | "none" }
+    ) => {
+      const ph = physicsRef.current;
+      const targetItem = filteredRack[idx];
+      const mass = targetItem ? GARMENT_MASS_BY_SKU[targetItem.sku] ?? 1.0 : 1.0;
+
+      setActiveIndex((prev) => {
+        if (prev !== idx) {
+          const body = ph.bodies[idx];
+          if (body) {
+            const dir =
+              opts?.impulseDir !== undefined && opts.impulseDir !== 0
+                ? opts.impulseDir
+                : idx > prev
+                ? 1
+                : -1;
+            const speedBoost = Math.min(22, Math.abs(ph.cursorVx) * 16);
+            body.angVel += (dir * (24 + speedBoost)) / mass;
+            if (ph.bodies[idx - 1]) ph.bodies[idx - 1].angVel -= (dir * 9) / mass;
+            if (ph.bodies[idx + 1]) ph.bodies[idx + 1].angVel += (dir * 9) / mass;
+          }
+          ph.prevIdx = idx;
+        }
+        return idx;
+      });
+
+      const scrollMode = opts?.scrollMode ?? "edge-nudge";
+      if (scrollMode !== "none") {
+        requestAnimationFrame(() => scrollSlotIntoRackView(idx, scrollMode));
       }
-      ph.prevIdx = idx;
-      return idx;
-    });
-  }, []);
+    },
+    [filteredRack, scrollSlotIntoRackView]
+  );
 
   // Continuous 60/120fps rAF damped-spring physics loop (zero React re-renders per frame)
   useEffect(() => {
@@ -226,13 +386,18 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
         liftVel: 0,
         shiftX: 0,
         shiftVel: 0,
+        tiltY: 0,
+        tiltVel: 0,
       });
     }
 
-    // Initialize spotlight x position immediately on mount/filter change
     const initialSlot = slotRefs.current[safeIdx];
-    if (initialSlot && ph.spotPx === 0) {
-      ph.spotPx = initialSlot.offsetLeft + initialSlot.offsetWidth / 2;
+    const initialRail = railRowRef.current;
+    if (initialSlot && initialRail && ph.spotPx === 0) {
+      ph.spotPx =
+        initialSlot.offsetLeft +
+        initialSlot.offsetWidth / 2 -
+        initialRail.scrollLeft;
     }
 
     let rafId = 0;
@@ -242,37 +407,55 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
       const dt = Math.min(0.032, Math.max(0.004, (now - lastTime) / 1000));
       lastTime = now;
       const t = now * 0.001;
-      const isDesktop = typeof window !== "undefined" ? window.innerWidth >= 640 : true;
+      const isDesktop =
+        typeof window !== "undefined" ? window.innerWidth >= 640 : true;
 
       for (let i = 0; i < count; i++) {
         const b = ph.bodies[i];
         const isAct = i === safeIdx;
+        const item = filteredRack[i];
+        const mass = item ? GARMENT_MASS_BY_SKU[item.sku] ?? 1.0 : 1.0;
 
         if (reducedMotion) {
           b.angle = 0;
           b.lift = isAct ? 1 : 0;
           b.shiftX = 0;
+          b.tiltY = 0;
         } else {
-          // 1. Harmonic damped pendulum angle blended smoothly into continuous idle breeze
-          const idleBreeze = isAct ? 0 : Math.sin(t * 1.15 + i * 0.95) * 0.45;
-          const kAng = 118;
-          const cAng = 8.4;
+          // 1. Fabric-weighted harmonic pendulum sway + organic showroom air movement
+          const breezeAmp = 0.42 / mass;
+          const idleBreeze = isAct
+            ? Math.sin(t * 0.9 + i) * 0.12
+            : Math.sin(t * (1.12 / Math.sqrt(mass)) + i * 0.85) * breezeAmp;
+          const kAng = 112 / mass;
+          const cAng = 8.8;
           const accAng = kAng * (idleBreeze - b.angle) - cAng * b.angVel;
           b.angVel += accAng * dt;
           b.angle += b.angVel * dt;
 
-          // 2. Smooth spring elevation + scale forward from rail
+          // 2. Smooth forward presentation while hook stays seated on the steel pipe
           const targetLift = isAct ? 1 : 0;
-          const accLift = 190 * (targetLift - b.lift) - 22 * b.liftVel;
+          const accLift = 185 * (targetLift - b.lift) - 22 * b.liftVel;
           b.liftVel += accLift * dt;
           b.lift += b.liftVel * dt;
 
-          // 3. Magnetic horizontal rack parting on desktop
+          // 3. Natural boutique rack parting around inspected garment
+          const dist = i - safeIdx;
           const targetShift =
-            !isDesktop || isAct ? 0 : i < safeIdx ? -18 : 18;
+            !isDesktop || dist === 0
+              ? 0
+              : dist < 0
+              ? Math.max(-22, -18 / Math.abs(dist))
+              : Math.min(22, 18 / Math.abs(dist));
           const accShift = 165 * (targetShift - b.shiftX) - 22 * b.shiftVel;
           b.shiftVel += accShift * dt;
           b.shiftX += b.shiftVel * dt;
+
+          // 4. Subtle 3D boutique hanger angle (side garments drape slightly angled; active turns front-facing)
+          const targetTiltY = !isDesktop || isAct ? 0 : dist < 0 ? 11.5 : -11.5;
+          const accTilt = 150 * (targetTiltY - b.tiltY) - 20 * b.tiltVel;
+          b.tiltVel += accTilt * dt;
+          b.tiltY += b.tiltVel * dt;
         }
 
         const slotEl = slotRefs.current[i];
@@ -283,47 +466,52 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
           slotEl.style.transform = `translate3d(${b.shiftX.toFixed(2)}px, 0, 0)`;
         }
         if (pivotEl) {
-          const liftY = -b.lift * 8;
-          const sc = 0.935 + b.lift * 0.175;
-          pivotEl.style.transform = `translate3d(0, ${liftY.toFixed(
+          // Keep metal hook physically anchored on the bar (-1.2px max micro-seat) while garment scales forward
+          const seatY = -b.lift * 1.2;
+          const sc = 0.925 + b.lift * 0.145;
+          pivotEl.style.transform = `perspective(960px) translate3d(0, ${seatY.toFixed(
             2
-          )}px, 0) rotate(${b.angle.toFixed(3)}deg) scale3d(${sc.toFixed(
-            4
-          )}, ${sc.toFixed(4)}, 1)`;
+          )}px, 0) rotateY(${b.tiltY.toFixed(2)}deg) rotateZ(${b.angle.toFixed(
+            3
+          )}deg) scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
         }
         if (shadowEl) {
-          const shScale = 0.52 + b.lift * 0.48;
-          const shOpacity = 0.16 + b.lift * 0.22;
-          shadowEl.style.transform = `translate3d(0, 0, 0) scaleX(${shScale.toFixed(
-            3
-          )})`;
+          const shScale = 0.56 + b.lift * 0.44;
+          const shOpacity = 0.15 + b.lift * 0.2;
+          shadowEl.style.transform = `translate3d(${(b.angle * -1.1).toFixed(
+            1
+          )}px, 0, 0) scaleX(${shScale.toFixed(3)})`;
           shadowEl.style.opacity = shOpacity.toFixed(3);
         }
       }
 
-      // 4. Spotlight + Brass Rail Glider spring tracking real DOM center X
+      // 5. Overhead studio softbox spotlight + warm brass rail reflection tracking real visible X
       const activeSlotEl = slotRefs.current[safeIdx];
       const railEl = railRowRef.current;
       if (activeSlotEl && railEl) {
         const scrollLeft = railEl.scrollLeft || 0;
-        const targetSpotPx =
+        const rawSpotPx =
           activeSlotEl.offsetLeft + activeSlotEl.offsetWidth / 2 - scrollLeft;
+        const clampedSpotPx = Math.max(
+          28,
+          Math.min(railEl.clientWidth - 28, rawSpotPx)
+        );
         if (reducedMotion) {
-          ph.spotPx = targetSpotPx;
+          ph.spotPx = clampedSpotPx;
         } else {
-          const accSpot = 180 * (targetSpotPx - ph.spotPx) - 23 * ph.spotVel;
+          const accSpot = 180 * (clampedSpotPx - ph.spotPx) - 23 * ph.spotVel;
           ph.spotVel += accSpot * dt;
           ph.spotPx += ph.spotVel * dt;
         }
 
         if (spotlightRef.current) {
           spotlightRef.current.style.transform = `translate3d(${(
-            ph.spotPx - 160
+            ph.spotPx - 170
           ).toFixed(2)}px, 0, 0)`;
         }
         if (gliderRef.current) {
           gliderRef.current.style.transform = `translate3d(${(
-            ph.spotPx - 20
+            ph.spotPx - 28
           ).toFixed(2)}px, 0, 0)`;
         }
       }
@@ -333,17 +521,60 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [filteredRack.length, safeIdx]);
+  }, [filteredRack, safeIdx]);
+
+  function handleRailPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const rail = railRowRef.current;
+    if (!rail) return;
+    dragStateRef.current = {
+      pointerDown: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startScrollLeft: rail.scrollLeft,
+      movedPx: 0,
+      lastDragX: e.clientX,
+    };
+  }
 
   function handleRailPointerMove(e: React.PointerEvent<HTMLDivElement>) {
     const ph = physicsRef.current;
     const now = performance.now();
     const dtMs = now - ph.lastPointerTime;
     if (ph.lastPointerTime > 0 && dtMs > 0 && dtMs < 120) {
-      ph.cursorVx = (e.clientX - ph.lastPointerX) / dtMs; // px/ms
+      ph.cursorVx = (e.clientX - ph.lastPointerX) / dtMs;
     }
     ph.lastPointerX = e.clientX;
     ph.lastPointerTime = now;
+
+    const dg = dragStateRef.current;
+    const rail = railRowRef.current;
+    if (dg.pointerDown && rail) {
+      const dx = e.clientX - dg.startX;
+      const stepDx = e.clientX - dg.lastDragX;
+      dg.lastDragX = e.clientX;
+      dg.movedPx = Math.max(dg.movedPx, Math.abs(dx));
+
+      if (dg.movedPx > 6) {
+        if (!isDraggingRail) setIsDraggingRail(true);
+        rail.scrollLeft = dg.startScrollLeft - dx;
+        // Sympathetic breeze ripple along garments when sliding the rack by hand
+        const ripple = Math.max(-9, Math.min(9, stepDx * 0.45));
+        for (let i = 0; i < ph.bodies.length; i++) {
+          ph.bodies[i].angVel += ripple;
+        }
+      }
+    }
+  }
+
+  function endRailDrag() {
+    if (dragStateRef.current.pointerDown) {
+      dragStateRef.current.pointerDown = false;
+      setTimeout(() => {
+        dragStateRef.current.movedPx = 0;
+        setIsDraggingRail(false);
+      }, 0);
+    }
   }
 
   if (!activeProduct) return null;
@@ -366,69 +597,106 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
 
   function stepItem(delta: number) {
     const next = (safeIdx + delta + filteredRack.length) % filteredRack.length;
-    selectSlot(next, delta > 0 ? 1 : -1);
+    selectSlot(next, { impulseDir: delta > 0 ? 1 : -1, scrollMode: "center" });
+  }
+
+  function slideRackViewport(dir: -1 | 1) {
+    const rail = railRowRef.current;
+    if (!rail) return;
+    const jump = Math.max(260, Math.round(rail.clientWidth * 0.62));
+    rail.scrollBy({ left: dir * jump, behavior: "smooth" });
+    const nextIdx = Math.max(
+      0,
+      Math.min(filteredRack.length - 1, safeIdx + dir * 2)
+    );
+    selectSlot(nextIdx, { impulseDir: dir, scrollMode: "none" });
   }
 
   const wished = isInWishlist(activeProduct.id);
 
   return (
     <section
-      aria-label="Habbito New Arrivals Interactive Garment Rack"
-      className="relative overflow-hidden border-b border-[#ded8ca]"
+      aria-label="Habbito New Arrivals Interactive Boutique Garment Rack"
+      className="relative overflow-hidden border-b border-[#d8d0c0]"
     >
-      {/* Main Architectural Studio Backdrop */}
+      {/* Main Architectural Showroom Backdrop (Warm Limewash Stone vs Obsidian Studio) */}
       <div
         className={`relative transition-colors duration-500 ${
           studioDark
-            ? "bg-gradient-to-br from-[#141611] via-[#1b1f16] to-[#11130e] text-[#f5f2ea]"
-            : "bg-gradient-to-br from-[#f5f1e8] via-[#ebe4d6] to-[#e1d9c8] text-[#181a15]"
+            ? "bg-gradient-to-b from-[#151812] via-[#1b2017] to-[#11140e] text-[#f5f2ea]"
+            : "bg-gradient-to-b from-[#f5f0e6] via-[#ece5d7] to-[#e2dac9] text-[#181a15]"
         }`}
       >
-        {/* Subtle Architectural Wall Texture & Sunbeam Diagonal */}
+        {/* Natural Daylight Window Gobo + Micro-Plaster Architectural Wall Grain */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-50"
+          className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage: studioDark
-              ? "linear-gradient(122deg, transparent 12%, rgba(201,154,99,0.09) 28%, transparent 46%), radial-gradient(circle at 80% 15%, rgba(87,99,53,0.18), transparent 55%)"
-              : "linear-gradient(122deg, transparent 10%, rgba(255,252,244,0.68) 27%, transparent 45%), linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(24,26,21,0.04) 100%)",
+              ? "linear-gradient(116deg, transparent 8%, rgba(201,154,99,0.08) 22%, transparent 34%, rgba(201,154,99,0.05) 44%, transparent 58%), radial-gradient(ellipse at 72% 12%, rgba(87,99,53,0.18), transparent 60%)"
+              : "linear-gradient(116deg, rgba(255,253,247,0.75) 6%, rgba(255,251,240,0.42) 21%, transparent 33%, rgba(255,252,244,0.48) 41%, transparent 56%), radial-gradient(ellipse at 25% 0%, rgba(255,255,255,0.65), transparent 58%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.035] mix-blend-multiply"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
           }}
         />
 
-        {/* Architectural Plinth Step Line near Floor */}
+        {/* Grounded Studio Baseboard Molding & Travertine Floor Plinth */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-x-0 bottom-0 h-20 border-t ${
             studioDark
-              ? "border-[#2a2f22] bg-[#10120d]/70"
-              : "border-[#d5ccb9] bg-[#dfd6c4]/55"
+              ? "border-[#2a2f22] bg-gradient-to-b from-[#131610] to-[#0d0f0b]"
+              : "border-[#cfc5b1] bg-gradient-to-b from-[#ded5c3] to-[#d3c8b3]"
           }`}
-        />
+        >
+          <div
+            className={`h-[3px] w-full ${
+              studioDark ? "bg-white/[0.04]" : "bg-white/45"
+            }`}
+          />
+        </div>
 
-        <div className="velora-container relative z-10 py-6 sm:py-8 lg:py-10">
-          {/* Top Studio Controls Bar */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#c99a63]/45 bg-[#181a15]/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#e6dfd3] shadow-sm backdrop-blur-md">
+        <div className="velora-container relative z-10 py-6 sm:py-8 lg:py-9">
+          {/* Top Showroom Controls Bar */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#c99a63]/45 bg-[#181a15]/92 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#e6dfd3] shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#c99a63] animate-pulse" />
               <span>{to.heroRackTitle || "NEW ARRIVALS // STUDIO RACK"}</span>
+              <span className="rounded-full bg-[#c99a63]/20 px-2 py-0.5 font-mono text-[10px] tracking-normal text-[#e5be8a]">
+                {filteredRack.length} PIECES
+              </span>
             </div>
 
-            {/* Rack Filter Pills + Studio Lighting Switch */}
+            {/* Rack Filter Pills (with counts) + Studio Lighting Switch */}
             <div className="flex flex-wrap items-center gap-2">
               <div
-                className={`inline-flex items-center gap-1 rounded-full border p-1 text-xs backdrop-blur-md ${
+                className={`inline-flex flex-wrap items-center gap-1 rounded-full border p-1 text-xs backdrop-blur-md ${
                   studioDark
                     ? "border-[#2e3326] bg-[#1d2118]/85"
-                    : "border-[#d4cbb9] bg-white/70"
+                    : "border-[#d4cbb9] bg-white/75"
                 }`}
               >
                 {(
                   [
-                    { id: "all", label: "All Drop" },
-                    { id: "acid-wash", label: "Acid Wash" },
-                    { id: "winter", label: "Winter" },
-                    { id: "tops", label: "Tees & Shirts" },
-                  ] as { id: RackFilter; label: string }[]
+                    { id: "all", label: "All Drop", count: filterCounts.all },
+                    {
+                      id: "acid-wash",
+                      label: "Acid Wash",
+                      count: filterCounts["acid-wash"],
+                    },
+                    { id: "winter", label: "Winter", count: filterCounts.winter },
+                    {
+                      id: "tops",
+                      label: "Tees & Shirts",
+                      count: filterCounts.tops,
+                    },
+                  ] as { id: RackFilter; label: string; count: number }[]
                 ).map((tab) => {
                   const active = filter === tab.id;
                   return (
@@ -437,9 +705,15 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                       type="button"
                       onClick={() => {
                         setFilter(tab.id);
-                        selectSlot(0, 1);
+                        setActiveIndex(0);
+                        requestAnimationFrame(() => {
+                          railRowRef.current?.scrollTo({
+                            left: 0,
+                            behavior: "smooth",
+                          });
+                        });
                       }}
-                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                         active
                           ? "bg-[#576335] text-[#e6dfd3] shadow-xs"
                           : studioDark
@@ -447,7 +721,14 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                           : "text-[#575850] hover:text-[#181a15]"
                       }`}
                     >
-                      {tab.label}
+                      <span>{tab.label}</span>
+                      <span
+                        className={`font-mono text-[10px] ${
+                          active ? "text-[#e5be8a]" : "opacity-60"
+                        }`}
+                      >
+                        {tab.count}
+                      </span>
                     </button>
                   );
                 })}
@@ -460,13 +741,13 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer backdrop-blur-md ${
                   studioDark
                     ? "border-[#c99a63]/50 bg-[#22271c] text-[#e6dfd3] hover:border-[#c99a63]"
-                    : "border-[#cfc6b4] bg-white/80 text-[#181a15] hover:border-[#576335]"
+                    : "border-[#cfc6b4] bg-white/85 text-[#181a15] hover:border-[#576335]"
                 }`}
               >
                 {studioDark ? (
                   <>
                     <Sun className="h-3.5 w-3.5 text-[#c99a63]" />
-                    <span className="hidden sm:inline">Stone Light</span>
+                    <span className="hidden sm:inline">Stone Daylight</span>
                   </>
                 ) : (
                   <>
@@ -478,35 +759,21 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
             </div>
           </div>
 
-          {/* Main Interactive Stage: 7-Col Garment Rail + 5-Col Frosted Product HUD */}
+          {/* Main Interactive Stage: 7/8-Col Freestanding Boutique Stand + 5/4-Col Product HUD */}
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-7">
-            {/* LEFT / CENTER: 3D Brushed-Chrome Boutique Garment Rail */}
-            <div
-              onPointerMove={handleRailPointerMove}
-              className="relative lg:col-span-7 xl:col-span-8"
-            >
-              {/* Overhead GPU-Composited Dynamic Studio Softbox Spotlight */}
-              <div
-                ref={spotlightRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 left-0 z-0 h-[470px] w-80 rounded-full will-change-transform"
-                style={{
-                  background: studioDark
-                    ? "radial-gradient(circle, rgba(201,154,99,0.28) 0%, rgba(201,154,99,0.08) 48%, transparent 72%)"
-                    : "radial-gradient(circle, rgba(255,251,240,0.92) 0%, rgba(201,154,99,0.20) 45%, transparent 72%)",
-                }}
-              />
-
-              {/* Subtle Instruction & Navigation Strip */}
-              <div className="relative z-20 mb-3 flex items-center justify-between text-xs">
+            {/* LEFT / CENTER: FREESTANDING ARCHITECTURAL BOUTIQUE GARMENT RACK */}
+            <div className="relative lg:col-span-7 xl:col-span-8">
+              {/* Subtle Instruction & Counter Strip */}
+              <div className="relative z-20 mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <p
                   className={`flex items-center gap-1.5 font-medium ${
-                    studioDark ? "text-[#bdb8aa]" : "text-[#5c5d55]"
+                    studioDark ? "text-[#c4bfb0]" : "text-[#55574e]"
                   }`}
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#c99a63]" />
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#c99a63]" />
                   <span>
-                    হ্যাঙ্গারে সাজানো পোশাকে কার্সর নিন বা ট্যাপ করুন · Hover to inspect
+                    র‍্যাকটি বামে-ডানে স্লাইড করুন বা পোশাকে কার্সর নিন · Slide &amp; inspect{" "}
+                    {filteredRack.length} pieces
                   </span>
                 </p>
 
@@ -518,13 +785,13 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     className={`flex h-7 w-7 items-center justify-center rounded-full border transition cursor-pointer ${
                       studioDark
                         ? "border-[#323829] bg-[#1d2118] text-[#e6dfd3] hover:border-[#c99a63]"
-                        : "border-[#cfc6b4] bg-white/80 text-[#181a15] hover:border-[#576335]"
+                        : "border-[#cfc6b4] bg-white/85 text-[#181a15] hover:border-[#576335]"
                     }`}
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="px-1 font-mono text-[11px] font-semibold opacity-75">
-                    0{safeIdx + 1} / 0{filteredRack.length}
+                  <span className="px-1.5 font-mono text-[11px] font-bold tracking-wider opacity-85">
+                    {pad2(safeIdx + 1)} / {pad2(filteredRack.length)}
                   </span>
                   <button
                     type="button"
@@ -533,7 +800,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     className={`flex h-7 w-7 items-center justify-center rounded-full border transition cursor-pointer ${
                       studioDark
                         ? "border-[#323829] bg-[#1d2118] text-[#e6dfd3] hover:border-[#c99a63]"
-                        : "border-[#cfc6b4] bg-white/80 text-[#181a15] hover:border-[#576335]"
+                        : "border-[#cfc6b4] bg-white/85 text-[#181a15] hover:border-[#576335]"
                     }`}
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -541,37 +808,159 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                 </div>
               </div>
 
-              {/* THE 3D BRUSHED-CHROME & GOLD GARMENT RAIL */}
-              <div className="relative pt-6 pb-2">
-                {/* Horizontal Cylindrical Chrome Bar */}
+              {/* PHYSICAL FREESTANDING BOUTIQUE RACK FRAME */}
+              <div className="relative px-2 sm:px-3">
+                {/* Overhead Studio Softbox Spotlight Tracking Active Garment */}
+                <div
+                  ref={spotlightRef}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-16 left-0 z-0 h-[430px] w-[340px] rounded-full will-change-transform"
+                  style={{
+                    background: studioDark
+                      ? "radial-gradient(circle, rgba(201,154,99,0.24) 0%, rgba(201,154,99,0.07) 48%, transparent 72%)"
+                      : "radial-gradient(circle, rgba(255,252,243,0.95) 0%, rgba(201,154,99,0.16) 46%, transparent 72%)",
+                  }}
+                />
+
+                {/* LEFT & RIGHT VERTICAL GUNMETAL STAND UPRIGHTS + WEIGHTED FLOOR BASES */}
                 <div
                   aria-hidden="true"
-                  className="relative z-20 mx-auto h-3 w-full rounded-full shadow-[0_6px_14px_rgba(0,0,0,0.22)]"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, #fafafa 0%, #d4d4d8 26%, #52525b 62%, #27272a 82%, #e4e4e7 100%)",
-                  }}
+                  className="pointer-events-none absolute inset-y-0 left-1.5 z-10 w-8 sm:left-2.5"
                 >
-                  {/* Left & Right Olive + Gold Wall End-Mounts */}
-                  <div className="absolute -left-1.5 -top-2 h-7 w-3.5 rounded-sm border border-[#c99a63]/70 bg-[#576335] shadow-md" />
-                  <div className="absolute -right-1.5 -top-2 h-7 w-3.5 rounded-sm border border-[#c99a63]/70 bg-[#576335] shadow-md" />
-
-                  {/* Smooth Spring-Tracked Brass Rail Glider Accent */}
+                  {/* Vertical Cylindrical Post */}
                   <div
-                    ref={gliderRef}
-                    className="pointer-events-none absolute -top-0.5 left-0 hidden h-4 w-10 rounded-full bg-gradient-to-r from-transparent via-[#c99a63]/90 to-transparent opacity-80 sm:block will-change-transform"
+                    className="absolute bottom-[10px] left-3 top-[34px] w-[8px] rounded-full shadow-[2px_0_8px_rgba(0,0,0,0.22)]"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #1f211c 0%, #63675d 35%, #272a23 72%, #141612 100%)",
+                    }}
+                  />
+                  {/* Machined Warm Brass Top T-Joint Collar */}
+                  <div
+                    className="absolute left-[9px] top-[28px] h-[20px] w-[14px] rounded-[3px] border border-[#e5c185]/60 shadow-md"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #e3be82 0%, #b8894c 48%, #7d5929 100%)",
+                    }}
+                  />
+                  {/* Weighted Boutique Stand Foot Plate + Floor Shadow */}
+                  <div className="absolute bottom-[4px] left-0 h-[8px] w-[34px] rounded-full bg-black/35 blur-[2px]" />
+                  <div
+                    className="absolute bottom-[6px] left-0.5 h-[7px] w-[32px] rounded-full border border-white/15"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #52564d 0%, #232620 65%, #121410 100%)",
+                    }}
                   />
                 </div>
 
-                {/* Hanging Garments Row (Equal-Width Non-Overlapping Pointer Columns + GPU Spring Transforms) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-1.5 z-10 w-8 sm:right-2.5"
+                >
+                  <div
+                    className="absolute bottom-[10px] right-3 top-[34px] w-[8px] rounded-full shadow-[-2px_0_8px_rgba(0,0,0,0.22)]"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #1f211c 0%, #63675d 35%, #272a23 72%, #141612 100%)",
+                    }}
+                  />
+                  <div
+                    className="absolute right-[9px] top-[28px] h-[20px] w-[14px] rounded-[3px] border border-[#e5c185]/60 shadow-md"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #e3be82 0%, #b8894c 48%, #7d5929 100%)",
+                    }}
+                  />
+                  <div className="absolute bottom-[4px] right-0 h-[8px] w-[34px] rounded-full bg-black/35 blur-[2px]" />
+                  <div
+                    className="absolute bottom-[6px] right-0.5 h-[7px] w-[32px] rounded-full border border-white/15"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #52564d 0%, #232620 65%, #121410 100%)",
+                    }}
+                  />
+                </div>
+
+                {/* HORIZONTAL CYLINDRICAL BRUSHED STEEL CROSSBAR (Positioned right inside the curved ? hooks) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-5 right-5 top-[34px] z-20 h-[9px] rounded-full shadow-[0_5px_10px_rgba(0,0,0,0.26)] sm:left-6 sm:right-6"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #f8fafc 0%, #d4d4d8 28%, #52525b 66%, #1f2023 86%, #a1a1aa 100%)",
+                  }}
+                >
+                  {/* Warm Brass Light Glider Tracking Active Hanger */}
+                  <div
+                    ref={gliderRef}
+                    className="pointer-events-none absolute -top-[1px] left-0 hidden h-[11px] w-14 rounded-full bg-gradient-to-r from-transparent via-[#e5be8a]/85 to-transparent sm:block will-change-transform"
+                  />
+                </div>
+
+                {/* Floating Boutique Slide Buttons on Left & Right Stand Uprights when Overflowing */}
+                {canScrollLeft && (
+                  <button
+                    type="button"
+                    onClick={() => slideRackViewport(-1)}
+                    aria-label="Slide garment rack left"
+                    className={`absolute left-0 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition cursor-pointer ${
+                      studioDark
+                        ? "border-[#c99a63]/55 bg-[#181b14]/90 text-[#f5f2ea] hover:bg-[#576335]"
+                        : "border-[#c99a63]/60 bg-white/92 text-[#181a15] hover:bg-[#576335] hover:text-white"
+                    }`}
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                )}
+
+                {canScrollRight && filteredRack.length > 5 && (
+                  <button
+                    type="button"
+                    onClick={() => slideRackViewport(1)}
+                    aria-label="Slide garment rack right"
+                    className={`absolute right-0 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition cursor-pointer ${
+                      studioDark
+                        ? "border-[#c99a63]/55 bg-[#181b14]/90 text-[#f5f2ea] hover:bg-[#576335]"
+                        : "border-[#c99a63]/60 bg-white/92 text-[#181a15] hover:bg-[#576335] hover:text-white"
+                    }`}
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                )}
+
+                {/* SLIDING / DRAGGABLE HANGING GARMENTS VIEWPORT */}
                 <div
                   ref={railRowRef}
-                  className="relative z-30 -mt-2.5 flex snap-x snap-mandatory items-start justify-between gap-2 overflow-x-auto pb-4 pt-2 sm:gap-1 sm:overflow-visible"
+                  onScroll={syncScrollIndicators}
+                  onPointerDown={handleRailPointerDown}
+                  onPointerMove={handleRailPointerMove}
+                  onPointerUp={endRailDrag}
+                  onPointerCancel={endRailDrag}
+                  onPointerLeave={endRailDrag}
+                  className={`habbito-rack-scroll relative z-30 mx-3.5 flex items-start overflow-x-auto px-2 pb-4 pt-[26px] sm:mx-4 sm:px-3 ${
+                    filteredRack.length <= 5 ? "justify-around" : "justify-start"
+                  } ${
+                    isDraggingRail
+                      ? "cursor-grabbing select-none"
+                      : "cursor-grab"
+                  }`}
                 >
                   {filteredRack.map((item, idx) => {
                     const isActive = idx === safeIdx;
                     const cutout = getCutoutUrl(item);
                     const itemPrice = item.salePriceUsd ?? item.priceUsd;
+                    const zOrder = isActive
+                      ? 45
+                      : Math.max(22, 36 - Math.abs(idx - safeIdx) * 2);
+
+                    const wallShadowFilter = studioDark
+                      ? isActive
+                        ? "drop-shadow(10px 18px 16px rgba(0,0,0,0.68))"
+                        : "drop-shadow(6px 12px 10px rgba(0,0,0,0.48))"
+                      : isActive
+                      ? "drop-shadow(9px 16px 14px rgba(24,22,16,0.26))"
+                      : "drop-shadow(5px 10px 9px rgba(24,22,16,0.16))";
 
                     return (
                       <div
@@ -580,153 +969,193 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                           slotRefs.current[idx] = el;
                         }}
                         onPointerEnter={(e) => {
-                          if (e.pointerType !== "touch") {
-                            selectSlot(idx);
+                          if (
+                            e.pointerType !== "touch" &&
+                            !dragStateRef.current.pointerDown
+                          ) {
+                            selectSlot(idx, { scrollMode: "edge-nudge" });
                           }
                         }}
-                        onFocus={() => selectSlot(idx)}
-                        onClick={() => selectSlot(idx)}
+                        onFocus={() =>
+                          selectSlot(idx, { scrollMode: "edge-nudge" })
+                        }
+                        onClick={() => {
+                          if (dragStateRef.current.movedPx > 6) return;
+                          selectSlot(idx, { scrollMode: "center" });
+                        }}
                         role="button"
                         tabIndex={0}
-                        aria-label={`Inspect ${item.name} on hanger`}
+                        aria-label={`Inspect ${item.name} (${idx + 1} of ${
+                          filteredRack.length
+                        })`}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
-                            selectSlot(idx);
+                            selectSlot(idx, { scrollMode: "center" });
                           }
                         }}
-                        className={`group relative flex min-w-[128px] flex-1 cursor-pointer flex-col items-center focus:outline-none sm:min-w-0 will-change-transform ${
-                          isActive ? "z-40 opacity-100" : "z-20 opacity-88"
+                        className={`group relative -mx-1.5 flex w-[134px] shrink-0 flex-col items-center focus:outline-none sm:-mx-2 sm:w-[148px] xl:w-[156px] will-change-transform ${
+                          isActive
+                            ? "opacity-100"
+                            : "opacity-92 hover:opacity-100"
                         }`}
                         style={{
-                          transition: "opacity 260ms ease",
+                          zIndex: zOrder,
+                          transition: "opacity 240ms ease",
                         }}
                       >
-                        {/* Floating Price Tag Pill above Rail on Active Item */}
+                        {/* Boutique Woven Price Hangtag Pill Above Rail on Active Garment */}
                         <div
-                          className={`pointer-events-none absolute -top-7 z-40 whitespace-nowrap rounded-full border border-[#c99a63]/70 bg-[#181a15] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#e6dfd3] shadow-md transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          className={`pointer-events-none absolute -top-[22px] z-50 flex items-center gap-1 whitespace-nowrap rounded-full border border-[#c99a63]/75 bg-[#181a15] px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#f2ece0] shadow-md transition-[transform,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isActive
                               ? "translate-y-0 scale-100 opacity-100"
-                              : "translate-y-2 scale-90 opacity-0"
+                              : "translate-y-1.5 scale-90 opacity-0"
                           }`}
                         >
-                          {formatPrice(itemPrice)}
+                          <span className="text-[#c99a63]">
+                            #{pad2(idx + 1)}
+                          </span>
+                          <span>·</span>
+                          <span>{formatPrice(itemPrice)}</span>
                         </div>
 
-                        {/* Brass/Gold Rail Ring Collar Right on the Chrome Bar */}
+                        {/* Subtle Specular Hook-on-Pipe Seat Highlight */}
                         <div
                           aria-hidden="true"
-                          className={`pointer-events-none h-3.5 w-2 rounded-xs border transition-[transform,background-color,border-color] duration-300 ${
+                          className={`pointer-events-none absolute top-[7px] z-40 h-[5px] w-[7px] rounded-full transition-opacity duration-200 ${
                             isActive
-                              ? "scale-125 border-[#fff3d6] bg-[#c99a63]"
-                              : "border-[#71717a] bg-[#a1a1aa]"
+                              ? "bg-[#f6ddb2] opacity-95 shadow-[0_0_6px_#c99a63]"
+                              : "bg-white/60 opacity-40"
                           }`}
                         />
 
-                        {/* Swinging Hanger + Garment Silhouette (Driven by rAF Spring-Damper Physics) */}
+                        {/* Swinging Hanger + Garment Silhouette (Hooked Directly Over the Cylindrical Steel Bar) */}
                         <div
                           ref={(el) => {
                             pivotRefs.current[idx] = el;
                           }}
-                          className="habbito-hanger-pivot pointer-events-none -mt-1 flex flex-col items-center"
+                          className="habbito-hanger-pivot pointer-events-none flex flex-col items-center"
                         >
                           {cutout ? (
                             <img
                               src={cutout}
                               alt={item.name}
                               draggable={false}
-                              className="pointer-events-none h-[220px] w-auto max-w-[195px] object-contain select-none sm:h-[265px] sm:max-w-[230px] xl:h-[305px] xl:max-w-[265px]"
+                              loading={idx < 7 ? "eager" : "lazy"}
+                              decoding="async"
+                              style={{ filter: wallShadowFilter }}
+                              className="pointer-events-none h-[226px] w-auto max-w-[186px] object-contain select-none sm:h-[264px] sm:max-w-[214px] xl:h-[286px] xl:max-w-[228px]"
                             />
                           ) : (
-                            /* Automatic Sculpted Hanger Frame for Any Custom Admin Product */
-                            <div className="pointer-events-none flex flex-col items-center">
+                            /* Natural Wooden Hanger Lookbook Swatch for Any Future Custom Admin Product */
+                            <div
+                              style={{ filter: wallShadowFilter }}
+                              className="pointer-events-none flex flex-col items-center"
+                            >
                               <svg
-                                viewBox="0 0 120 42"
-                                className="h-9 w-28 overflow-visible"
+                                viewBox="0 0 120 46"
+                                className="h-10 w-28 overflow-visible"
                               >
                                 <path
-                                  d="M60 2 C60 -4, 69 -4, 69 4 C69 10, 60 11, 60 17 L60 22"
+                                  d="M57 10 C53 2, 68 0, 68 9 C68 15, 60 16, 60 22 L60 25"
                                   fill="none"
-                                  stroke="#c99a63"
-                                  strokeWidth="2.6"
+                                  stroke="#d4d4d8"
+                                  strokeWidth="2.4"
                                   strokeLinecap="round"
                                 />
                                 <path
-                                  d="M16 40 Q60 16 104 40 L99 42 Q60 23 21 42 Z"
-                                  fill="#c89d66"
+                                  d="M16 42 Q60 18 104 42 L99 45 Q60 25 21 45 Z"
+                                  fill="#cfa36e"
                                   stroke="#9a6f3a"
-                                  strokeWidth="1.2"
+                                  strokeWidth="1.1"
                                 />
                               </svg>
-                              <div className="-mt-1 h-[195px] w-[148px] overflow-hidden rounded-lg border border-[#c99a63]/40 bg-white p-1.5 shadow-md sm:h-[230px] sm:w-[172px]">
+                              <div className="-mt-1 h-[190px] w-[138px] overflow-hidden rounded-md border border-[#c99a63]/45 bg-[#f8f5ee] p-1 shadow-sm sm:h-[224px] sm:w-[156px]">
                                 <img
                                   src={item.primaryImage}
                                   alt={item.name}
                                   draggable={false}
-                                  className="h-full w-full rounded object-cover"
+                                  className="h-full w-full rounded-xs object-cover"
                                 />
                               </div>
                             </div>
                           )}
                         </div>
 
-                        {/* Active GPU-Only Floor Shadow Ellipse (ScaleX + Opacity, Zero Width Recalc) */}
+                        {/* Diffused Studio Floor Plinth Ambient Shadow */}
                         <div
                           ref={(el) => {
                             shadowRefs.current[idx] = el;
                           }}
                           aria-hidden="true"
-                          className="pointer-events-none mt-2 h-2.5 w-28 rounded-full bg-black/75 blur-[3px] will-change-transform sm:w-36"
-                          style={{ opacity: 0.2 }}
+                          className="pointer-events-none mt-2.5 h-2.5 w-24 rounded-full bg-black/70 blur-[4px] will-change-transform sm:w-32"
+                          style={{ opacity: 0.18 }}
                         />
                       </div>
                     );
                   })}
                 </div>
+              </div>
 
-                {/* Bottom Rail Quick-Select Indicator Bars */}
-                <div className="mt-1 flex items-center justify-center gap-2">
-                  {filteredRack.map((item, idx) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => selectSlot(idx)}
-                      aria-label={`Select ${item.name}`}
-                      className={`h-1.5 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
-                        idx === safeIdx
-                          ? "w-8 bg-[#576335]"
-                          : studioDark
-                          ? "w-2.5 bg-white/20 hover:bg-white/40"
-                          : "w-2.5 bg-[#181a15]/20 hover:bg-[#181a15]/40"
-                      }`}
-                    />
-                  ))}
+              {/* Bottom Boutique Rack Index Scrubber (All 12 Slots Directly Selectable) */}
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {filteredRack.map((item, idx) => {
+                    const active = idx === safeIdx;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        title={`${pad2(idx + 1)} · ${item.name}`}
+                        onClick={() =>
+                          selectSlot(idx, { scrollMode: "center" })
+                        }
+                        aria-label={`Select piece ${idx + 1}: ${item.name}`}
+                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                          active
+                            ? "w-8 bg-[#576335] ring-1 ring-[#c99a63]/60"
+                            : studioDark
+                            ? "w-2.5 bg-white/22 hover:bg-[#c99a63]/75"
+                            : "w-2.5 bg-[#181a15]/22 hover:bg-[#576335]/70"
+                        }`}
+                      />
+                    );
+                  })}
                 </div>
+
+                <span
+                  className={`hidden items-center gap-1 text-[11px] font-medium sm:inline-flex ${
+                    studioDark ? "text-[#a8a395]" : "text-[#63655c]"
+                  }`}
+                >
+                  <GripHorizontal className="h-3.5 w-3.5 text-[#c99a63]" />
+                  <span>Drag rail or tap dots to browse all {filteredRack.length}</span>
+                </span>
               </div>
             </div>
 
-            {/* RIGHT: PERSISTENT FROSTED-GLASS LIVE PRODUCT DETAILS HUD CARD (Zero Backdrop Remount Flash) */}
+            {/* RIGHT: PERSISTENT FROSTED-GLASS LIVE PRODUCT DETAILS HUD CARD */}
             <div className="lg:col-span-5 xl:col-span-4">
               <div
                 className={`relative overflow-hidden rounded-2xl border p-5 shadow-[0_24px_60px_rgba(20,22,16,0.16)] backdrop-blur-xl transition-colors duration-300 sm:p-6 ${
                   studioDark
                     ? "border-[#c99a63]/35 bg-[#1c2017]/88 text-[#f5f2ea]"
-                    : "border-white/80 bg-white/82 text-[#181a15]"
+                    : "border-white/85 bg-white/86 text-[#181a15]"
                 }`}
               >
                 <div key={activeProduct.id} className="habbito-hud-content">
-                  {/* Top Badge + SKU + Quick Actions */}
+                  {/* Top Badge + Rack Slot Number + SKU + Quick Actions */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="rounded-md bg-[#576335] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#e6dfd3]">
-                        {activeProduct.badgeText || "NEW DROP"}
+                        {activeProduct.badgeText || "STUDIO PIECE"}
                       </span>
                       <span
                         className={`font-mono text-[11px] font-semibold ${
                           studioDark ? "text-[#a8a499]" : "text-[#686a61]"
                         }`}
                       >
-                        {activeProduct.sku}
+                        RACK #{pad2(safeIdx + 1)} · {activeProduct.sku}
                       </span>
                     </div>
 
@@ -883,7 +1312,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     </div>
                   )}
 
-                  {/* Interactive Size Selector (M, L, XL, XXL) */}
+                  {/* Interactive Size Selector */}
                   {activeProduct.sizes.length > 0 && (
                     <div className="mt-3">
                       <div className="mb-1.5 flex items-center justify-between text-xs">
@@ -971,7 +1400,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                 • SOMETIMES SATISFACTION REQUIRES FULFILLING YOUR HABITS
               </span>
               <span className="px-6">
-                • CONTRAST &amp; STONE ACID WASH WINTER DROP
+                • 12-PIECE CURATED BOUTIQUE RACK NOW LIVE
               </span>
               <span className="px-6 text-[#c99a63]">
                 • NATIONWIDE COD &amp; OUTLET 01 BAHADDARHAT PICKUP

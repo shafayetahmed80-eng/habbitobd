@@ -30,7 +30,7 @@ const BLUEPRINTS: Record<
   hoodie: {
     label: "Winter Contrast Hoodie",
     subtitle: "Heavy Brushed Fleece · JACK Industrial Overlock",
-    cutoutUrl: "/images/habbito/rack/rack-hoodie-contrast-charcoal.png",
+    cutoutUrl: "/images/habbito/rack/rack-hoodie-contrast-charcoal.webp",
     productSlug: "contrast-stone-acid-wash-hoodie-charcoal",
     hotspots: [
       {
@@ -82,7 +82,7 @@ const BLUEPRINTS: Record<
   "acid-tee": {
     label: "Stone Acid-Wash Tee",
     subtitle: "Heavyweight Combed Cotton · Unisex Drop-Shoulder",
-    cutoutUrl: "/images/habbito/rack/rack-acid-black-orbit.png",
+    cutoutUrl: "/images/habbito/rack/rack-acid-black-orbit.webp",
     productSlug: "black-oversize-stone-acid-wash-tee-orbit",
     hotspots: [
       {
