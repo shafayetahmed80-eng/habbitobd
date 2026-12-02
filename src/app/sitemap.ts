@@ -1,14 +1,12 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { getSiteBaseUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "https://habbitobd.com";
-
-  const [products, categories, posts] = await Promise.all([
+  const [baseUrl, products, categories, posts] = await Promise.all([
+    getSiteBaseUrl(),
     prisma.product.findMany({
       where: { status: "PUBLISHED" },
       select: { slug: true, createdAt: true },

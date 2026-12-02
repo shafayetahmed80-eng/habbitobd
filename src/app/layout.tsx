@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Jost } from "next/font/google";
 import "./globals.css";
 import { getCategoryTree, getStoreSettings } from "@/lib/store-queries";
+import { getSiteBaseUrl } from "@/lib/site-url";
 import { StoreProvider } from "@/context/StoreContext";
 
 const jost = Jost({
@@ -13,11 +14,11 @@ const jost = Jost({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getStoreSettings();
+  const [settings, siteUrl] = await Promise.all([
+    getStoreSettings(),
+    getSiteBaseUrl(),
+  ]);
   const to = settings.themeOptions;
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "https://habbitobd.com";
   const title =
     to.seoTitle?.trim() || `${settings.brandName} — ${settings.brandTagline}`;
   const description = to.seoDescription?.trim() || settings.footerAbout;
@@ -68,14 +69,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [settings, categories] = await Promise.all([
+  const [settings, categories, siteUrl] = await Promise.all([
     getStoreSettings(),
     getCategoryTree(),
+    getSiteBaseUrl(),
   ]);
-
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "https://habbitobd.com";
 
   const jsonLd = {
     "@context": "https://schema.org",
