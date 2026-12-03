@@ -125,7 +125,6 @@
 
 .habbito-hanger-pivot {
   transform-origin: 50% 10px;
-  transform-style: preserve-3d;
   will-change: transform;
   backface-visibility: hidden;
 }
