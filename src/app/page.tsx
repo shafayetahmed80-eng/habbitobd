@@ -103,29 +103,23 @@ export default async function HomePage() {
 
       {/* 8. STREETWEAR JOURNAL & FABRIC GUIDES */}
       {posts.length > 0 && (
-        <MotionReveal delayMs={60}>
-          <section className="py-14 bg-white border-t border-[#ece7dc]">
+        <MotionReveal delayMs={40}>
+          <section className="border-t border-[#1f1b16]/8 bg-white py-16">
             <div className="velora-container">
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#576335]">
-                    <span className="h-px w-6 bg-[#c99a63]" />
-                    <span>06 // HABBITO EDITORIAL</span>
-                  </div>
-                  <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#181a15] sm:text-3xl">
-                    FABRIC NOTES &amp;{" "}
-                    <span className="font-light italic text-[#576335]">
-                      STYLING JOURNAL
-                    </span>
+                  <p className="text-xs font-medium text-[#576335]">Journal</p>
+                  <h2 className="mt-1 text-2xl font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-3xl">
+                    Fabric notes and styling guide
                   </h2>
                 </div>
 
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#576335] hover:underline"
+                  className="inline-flex h-9 items-center gap-1.5 text-xs font-medium text-[#576335] hover:underline"
                 >
-                  <span>Read All Stories</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>Read all stories</span>
+                  <ArrowRight className="h-4 w-4 stroke-[1.5]" />
                 </Link>
               </div>
 
@@ -133,26 +127,26 @@ export default async function HomePage() {
                 {posts.slice(0, 3).map((post) => (
                   <article
                     key={post.id}
-                    className="group overflow-hidden rounded-2xl border border-[#e7e2d6] bg-[#faf8f4] transition duration-300 hover:-translate-y-1 hover:shadow-md"
+                    className="group overflow-hidden rounded-2xl border border-[#1f1b16]/8 bg-[#faf8f4] transition-colors duration-150 hover:border-[#1f1b16]/16"
                   >
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="block aspect-[16/10] overflow-hidden bg-[#181a15]"
+                      className="block aspect-[16/10] overflow-hidden bg-[#161513]"
                     >
                       <img
                         src={post.coverImage}
                         alt={post.title}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top"
                       />
                     </Link>
                     <div className="p-5">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#576335]">
+                      <span className="text-xs font-medium text-[#576335]">
                         {post.category}
                       </span>
-                      <h3 className="mt-1.5 line-clamp-2 text-base font-extrabold leading-snug text-[#181a15] transition group-hover:text-[#576335]">
+                      <h3 className="mt-1.5 line-clamp-2 text-base font-medium leading-snug text-[#1f1b16] transition-colors duration-150 group-hover:text-[#576335]">
                         <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#62635c]">
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5e554a]">
                         {post.excerpt}
                       </p>
                     </div>
@@ -168,42 +162,42 @@ export default async function HomePage() {
       <InlineNewsletterBanner />
 
       {/* 9. BANGLADESH STREETWEAR TRUST & SERVICE PROMISE BAR */}
-      <section className="border-t border-[#e5dfd2] bg-[#faf8f4] py-10">
+      <section className="border-t border-[#1f1b16]/8 bg-[#faf8f4] py-12">
         <div className="velora-container">
-          <div className="grid grid-cols-1 gap-5 rounded-2xl border border-[#e0d9ca] bg-white px-6 py-7 shadow-xs sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 rounded-2xl border border-[#1f1b16]/8 bg-white p-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: Truck,
-                title: "Nationwide Cash on Delivery",
-                desc: "পণ্য হাতে পেয়ে চেক করে মূল্য পরিশোধ · Free over ৳2,000",
+                title: "Nationwide cash on delivery",
+                desc: "Inspect at your door across Bangladesh · Free over ৳2,000",
               },
               {
                 icon: MapPin,
-                title: "Free Outlet 01 Pickup",
+                title: "Free Outlet 01 pickup",
                 desc: "Same-day collection at Bahaddarhat, Chattogram",
               },
               {
                 icon: RotateCcw,
-                title: "7-Day Easy Size Exchange",
-                desc: "Hassle-free M, L, XL & XXL fit exchange",
+                title: "7-day size exchange",
+                desc: "Simple size swaps across M, L, XL and XXL",
               },
               {
                 icon: MessageCircle,
-                title: `Direct Support · ${settings.hotline}`,
-                desc: "Instant WhatsApp, Messenger & bKash/Nagad assistance",
+                title: `Direct support · ${settings.hotline}`,
+                desc: "WhatsApp, Messenger, bKash and Nagad assistance",
               },
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="flex items-start gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#576335]/10 text-[#576335]">
-                    <Icon className="h-5 w-5" />
+                <div key={item.title} className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#f7f4ee] text-[#5e554a]">
+                    <Icon className="h-4 w-4 stroke-[1.5]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#181a15]">
+                    <h3 className="text-sm font-medium text-[#1f1b16]">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#62635c]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#5e554a]">
                       {item.desc}
                     </p>
                   </div>

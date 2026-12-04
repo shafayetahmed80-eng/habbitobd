@@ -3,16 +3,17 @@
 :root {
   --primary-color: #576335;
   --accent-gold: #c99a63;
-  --brand-cream: #e6dfd3;
-  --brand-dark: #181a15;
-  --ink: #181a15;
-  --muted: #62635c;
-  --muted-light: #93948c;
-  --surface-soft: #f7f5f0;
-  --surface-card: #f3efe7;
-  --surface-sand: #efeae0;
-  --surface-blush: #f5f1e8;
-  --border-subtle: #e5e1d8;
+  --brand-cream: #efe9de;
+  --brand-dark: #161513;
+  --ink: #1f1b16;
+  --ink-secondary: #5e554a;
+  --muted: #7b7266;
+  --surface-page: #faf8f4;
+  --surface-soft: #f7f4ee;
+  --surface-card: #ffffff;
+  --surface-raised: #efe9df;
+  --border-subtle: rgba(31, 27, 22, 0.08);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -23,12 +24,11 @@
   body {
     font-family: var(--font-jost), "Jost", system-ui, -apple-system, sans-serif;
     color: var(--ink);
-    background-color: #ffffff;
+    background-color: var(--surface-page);
     -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Ninico Signature Micro-Interactions */
 .velora-container {
   max-width: 1320px;
   margin-inline: auto;
@@ -43,7 +43,6 @@
 
 .product-card-thumb:hover .product-img-secondary {
   opacity: 1;
-  transform: scale(1.04);
 }
 
 .product-card-thumb:hover .product-action-bar {
@@ -53,13 +52,14 @@
 
 .product-action-bar {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transform: translateY(6px);
+  transition: opacity 160ms var(--ease-out-expo),
+    transform 160ms var(--ease-out-expo);
 }
 
 .product-card:hover .product-price-swap {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-4px);
 }
 
 .product-card:hover .product-add-swap {
@@ -68,58 +68,40 @@
 }
 
 .product-price-swap {
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition: opacity 150ms var(--ease-out-expo),
+    transform 150ms var(--ease-out-expo);
 }
 
 .product-add-swap {
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
-}
-
-.category-circle:hover .category-ring {
-  background-color: #f3efe7;
-  box-shadow: inset 0 0 0 2px rgba(87, 99, 53, 0.24);
-}
-
-.category-circle:hover .category-count-pill {
-  background-color: var(--primary-color);
-  color: #ffffff;
+  transform: translateY(4px);
+  transition: opacity 150ms var(--ease-out-expo),
+    transform 150ms var(--ease-out-expo);
 }
 
 @keyframes toastSlideIn {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .animate-toast {
-  animation: toastSlideIn 0.22s ease-out forwards;
+  animation: toastSlideIn 180ms var(--ease-out-expo) forwards;
 }
 
-/* Habbito Exclusive Studio Hanger Rack & Motion Graphics */
 @keyframes habbitoHudGlide {
   0% {
-    opacity: 0.45;
-    transform: translate3d(0, 6px, 0);
+    opacity: 0.4;
+    transform: translate3d(0, 4px, 0);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes habbitoMarquee {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -140,60 +122,13 @@
 
 .habbito-hud-card,
 .habbito-hud-content {
-  animation: habbitoHudGlide 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: habbitoHudGlide 180ms var(--ease-out-expo) forwards;
   will-change: transform, opacity;
-}
-
-.habbito-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: habbitoMarquee 28s linear infinite;
-  will-change: transform;
-}
-
-.habbito-marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes habbitoPulseRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  100% {
-    transform: scale(2.25);
-    opacity: 0;
-  }
-}
-
-@keyframes habbitoKenBurns {
-  0% {
-    transform: scale(1.02) translateY(0);
-  }
-  50% {
-    transform: scale(1.09) translateY(-6px);
-  }
-  100% {
-    transform: scale(1.02) translateY(0);
-  }
-}
-
-.habbito-hotspot-ping::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  border: 2px solid #c99a63;
-  animation: habbitoPulseRing 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.group:hover .habbito-reel-motion {
-  animation: habbitoKenBurns 9s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .habbito-hud-content,
-  .habbito-marquee-track {
+  .habbito-hud-card {
     animation: none !important;
   }
 }

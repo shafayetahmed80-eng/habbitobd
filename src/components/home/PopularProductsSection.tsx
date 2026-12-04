@@ -30,21 +30,28 @@ export function PopularProductsSection({
       : "xl:grid-cols-5";
 
   const tabs: { key: CollectionFilter; label: string }[] = [
-    { key: "all", label: "All Pieces" },
-    { key: "winter-hoodies", label: "Winter & Hoodies" },
-    { key: "tees", label: "Acid Wash & Tees" },
-    { key: "sweatpants-trousers", label: "Piphen & Bottoms" },
-    { key: "shirts-polos", label: "Shirts & Polos" },
+    { key: "all", label: "All pieces" },
+    { key: "winter-hoodies", label: "Winter & hoodies" },
+    { key: "tees", label: "Acid wash & tees" },
+    { key: "sweatpants-trousers", label: "Piphen & bottoms" },
+    { key: "shirts-polos", label: "Shirts & polos" },
   ];
 
   const filtered = useMemo(() => {
     let list = products;
     if (activeTab === "winter-hoodies") {
-      list = products.filter((p) => p.categorySlug.includes("winter") || p.categorySlug.includes("hoodie"));
+      list = products.filter(
+        (p) =>
+          p.categorySlug.includes("winter") || p.categorySlug.includes("hoodie")
+      );
     } else if (activeTab === "tees") {
       list = products.filter((p) => p.categorySlug.includes("tee"));
     } else if (activeTab === "sweatpants-trousers") {
-      list = products.filter((p) => p.categorySlug.includes("sweatpants") || p.categorySlug.includes("trousers"));
+      list = products.filter(
+        (p) =>
+          p.categorySlug.includes("sweatpants") ||
+          p.categorySlug.includes("trousers")
+      );
     } else if (activeTab === "shirts-polos") {
       list = products.filter((p) => p.categorySlug.includes("shirts"));
     }
@@ -52,52 +59,49 @@ export function PopularProductsSection({
   }, [products, activeTab]);
 
   return (
-    <section className="py-14 bg-white">
+    <section className="border-t border-[#1f1b16]/6 bg-white py-16">
       <div className="velora-container">
-        <div className="mb-9 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#576335]">
-              <span className="h-px w-6 bg-[#c99a63]" />
-              <span>CURATED CATALOG</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#181a15] sm:text-3xl">
-              NEW SEASON{" "}
-              <span className="font-light italic text-[#576335]">
-                STREETWEAR LINEUP
-              </span>
+            <p className="text-xs font-medium text-[#576335]">Catalog</p>
+            <h2 className="mt-1 text-2xl font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-3xl">
+              New season streetwear lineup
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {tabs.map((tab) => {
-              const active = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={`rounded-full border px-4 py-1.5 text-xs font-bold transition cursor-pointer ${
-                    active
-                      ? "border-[#576335] bg-[#576335] text-[#e6dfd3]"
-                      : "border-[#e2ddd1] bg-[#f7f5f0] text-[#181a15] hover:border-[#576335]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#1f1b16]/10 bg-[#f7f4ee] p-1">
+              {tabs.map((tab) => {
+                const active = activeTab === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setActiveTab(tab.key)}
+                    className={`h-8 rounded-[6px] px-3 text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                      active
+                        ? "bg-[#576335] text-[#efe9de]"
+                        : "text-[#5e554a] hover:text-[#1f1b16]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
             <Link
               href="/shop"
-              className="ml-2 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#576335] hover:underline"
+              className="ml-2 inline-flex h-9 items-center gap-1.5 text-xs font-medium text-[#576335] hover:underline"
             >
-              <span>View All</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>View all</span>
+              <ArrowRight className="h-4 w-4 stroke-[1.5]" />
             </Link>
           </div>
         </div>
 
         <div
-          className={`grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4 ${colsClass}`}
+          className={`grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 ${colsClass}`}
         >
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} />

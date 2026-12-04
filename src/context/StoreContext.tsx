@@ -18,8 +18,8 @@ import {
   type LangCode,
   type TranslationKey,
 } from "@/lib/i18n";
+import { MessageCircle } from "lucide-react";
 import { NewsletterPopup } from "@/components/NewsletterPopup";
-import { SalePopup } from "@/components/SalePopup";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import {
@@ -579,39 +579,36 @@ export function StoreProvider({
         {!preloaderDone && (
           <div
             aria-hidden="true"
-            className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-white/95 backdrop-blur-sm transition-opacity duration-300"
+            className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#faf8f4] transition-opacity duration-200"
           >
-            <p className="text-2xl font-bold tracking-tight text-[#040404]">
-              {settings.brandName.toLowerCase()}
-              <span className="text-[var(--primary-color)]">.</span>
+            <p className="text-lg font-medium tracking-tight text-[#1f1b16]">
+              {settings.brandName}
             </p>
-            <div className="mt-3 h-1 w-32 overflow-hidden rounded-full bg-neutral-200">
-              <div className="h-full w-1/2 animate-pulse rounded-full bg-[var(--primary-color)]" />
-            </div>
           </div>
         )}
 
         {children}
 
         {settings.enableNewsletterPopup && <NewsletterPopup />}
-        {settings.enableSalePopup && <SalePopup />}
         {settings.enableCookieBanner && <CookieConsentBanner />}
-        <ScrollToTop />
 
-        {/* Habbito Direct WhatsApp Support Floating Pill */}
-        <a
-          href={`https://wa.me/88${settings.hotline.replace(/\D/g, "").replace(/^88/, "")}?text=${encodeURIComponent(
-            "Assalamu Alaikum Habbito! I need assistance with an order."
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Habbito on WhatsApp"
-          className="fixed bottom-[70px] right-4 z-[60] inline-flex items-center gap-2 rounded-full border border-[#c99a63]/55 bg-[#181a15]/95 px-3.5 py-2 text-xs font-semibold text-[#e6dfd3] shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#c99a63] hover:bg-[#576335] xl:bottom-6 xl:right-6"
-        >
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="hidden sm:inline">WhatsApp · {settings.hotline}</span>
-          <span className="sm:hidden">WhatsApp</span>
-        </a>
+        {/* Bottom-Right Floating Support & Back-to-Top Dock (Zero Collision) */}
+        <div className="fixed bottom-16 right-4 z-[60] flex items-center gap-2.5 xl:bottom-5 xl:right-6">
+          <ScrollToTop />
+          <a
+            href={`https://wa.me/88${settings.hotline.replace(/\D/g, "").replace(/^88/, "")}?text=${encodeURIComponent(
+              "Assalamu Alaikum Habbito! I need assistance with an order."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Habbito on WhatsApp"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#efe9de]/15 bg-[#1c1a18] px-3.5 text-xs font-medium text-[#efe9de] shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-colors duration-150 hover:border-[#c99a63]/50 hover:bg-[#576335]"
+          >
+            <MessageCircle className="h-4 w-4 stroke-[1.5] text-[#4cc38a]" />
+            <span className="hidden sm:inline tabular-nums">WhatsApp · {settings.hotline}</span>
+            <span className="sm:hidden">WhatsApp</span>
+          </a>
+        </div>
 
         {/* Toast Notifications (Bottom-Left so CartDrawer & Header remain clear) */}
         <div className="fixed bottom-20 left-4 z-[95] flex flex-col gap-2 sm:bottom-6 sm:left-6">

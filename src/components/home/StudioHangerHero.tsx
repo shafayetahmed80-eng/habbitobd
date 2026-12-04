@@ -10,7 +10,6 @@ import {
   GripHorizontal,
   Heart,
   Moon,
-  Sparkles,
   Sun,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
@@ -134,6 +133,7 @@ function matchesFilter(p: ProductDTO, f: RackFilter): boolean {
 export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
   const {
     settings,
+    lang,
     formatPrice,
     addToCart,
     toggleWishlist,
@@ -712,75 +712,63 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
   return (
     <section
       aria-label="Habbito New Arrivals Interactive Boutique Garment Rack"
-      className="relative overflow-hidden border-b border-[#d8d0c0]"
+      className="relative overflow-hidden border-b border-[#1f1b16]/8"
     >
-      {/* Main Architectural Showroom Backdrop (Pure GPU-Friendly Gradients, Zero SVG Filters) */}
+      {/* Main Architectural Showroom Backdrop */}
       <div
-        className={`relative transition-colors duration-300 ${
+        className={`relative transition-colors duration-200 ${
           studioDark
-            ? "bg-gradient-to-b from-[#151812] via-[#1b2017] to-[#11140e] text-[#f5f2ea]"
-            : "bg-gradient-to-b from-[#f5f0e6] via-[#ece5d7] to-[#e2dac9] text-[#181a15]"
+            ? "bg-[#161513] text-[#efe9de]"
+            : "bg-[#f7f4ee] text-[#1f1b16]"
         }`}
       >
-        {/* Natural Daylight Window Gobo */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage: studioDark
-              ? "linear-gradient(116deg, transparent 8%, rgba(201,154,99,0.08) 22%, transparent 34%, rgba(201,154,99,0.05) 44%, transparent 58%), radial-gradient(ellipse at 72% 12%, rgba(87,99,53,0.18), transparent 60%)"
-              : "linear-gradient(116deg, rgba(255,253,247,0.75) 6%, rgba(255,251,240,0.42) 21%, transparent 33%, rgba(255,252,244,0.48) 41%, transparent 56%), radial-gradient(ellipse at 25% 0%, rgba(255,255,255,0.65), transparent 58%)",
-          }}
-        />
-
-        {/* Grounded Studio Baseboard Molding & Travertine Floor Plinth */}
+        {/* Subtle Baseboard Molding & Travertine Floor Plinth */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-x-0 bottom-0 h-20 border-t ${
             studioDark
-              ? "border-[#2a2f22] bg-gradient-to-b from-[#131610] to-[#0d0f0b]"
-              : "border-[#cfc5b1] bg-gradient-to-b from-[#ded5c3] to-[#d3c8b3]"
+              ? "border-[#efe9de]/8 bg-[#12110f]"
+              : "border-[#1f1b16]/8 bg-[#efe9df]"
           }`}
-        >
-          <div
-            className={`h-[3px] w-full ${
-              studioDark ? "bg-white/[0.04]" : "bg-white/45"
-            }`}
-          />
-        </div>
+        />
 
-        <div className="velora-container relative z-10 py-6 sm:py-8 lg:py-9">
+        <div className="velora-container relative z-10 py-5 sm:py-7">
           {/* Top Showroom Controls Bar */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#c99a63]/45 bg-[#181a15] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#e6dfd3] shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[#c99a63]" />
-              <span>{to.heroRackTitle || "NEW ARRIVALS // STUDIO RACK"}</span>
-              <span className="rounded-full bg-[#c99a63]/20 px-2 py-0.5 font-mono text-[10px] tracking-normal text-[#e5be8a]">
-                {filteredRack.length} PIECES
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h1 className="text-xl font-medium tracking-[-0.02em] sm:text-2xl">
+                {lang === "bn" ? "স্টুডিও গার্মেন্ট র‍্যাক" : "New arrivals studio rack"}
+              </h1>
+              <span
+                className={`font-mono text-xs tabular-nums ${
+                  studioDark ? "text-[#aaa398]" : "text-[#7b7266]"
+                }`}
+              >
+                {filteredRack.length} pieces
               </span>
             </div>
 
-            {/* Rack Filter Pills (with counts) + Studio Lighting Switch */}
+            {/* Nested 8px Rack Filter Segmented Control + Lighting Switch */}
             <div className="flex flex-wrap items-center gap-2">
               <div
-                className={`inline-flex flex-wrap items-center gap-1 rounded-full border p-1 text-xs ${
+                className={`inline-flex flex-wrap items-center gap-1 rounded-lg border p-1 text-xs ${
                   studioDark
-                    ? "border-[#2e3326] bg-[#1d2118]"
-                    : "border-[#d4cbb9] bg-white/90"
+                    ? "border-[#efe9de]/10 bg-[#1c1a18]"
+                    : "border-[#1f1b16]/10 bg-white"
                 }`}
               >
                 {(
                   [
-                    { id: "all", label: "All Drop", count: filterCounts.all },
+                    { id: "all", label: "All drop", count: filterCounts.all },
                     {
                       id: "acid-wash",
-                      label: "Acid Wash",
+                      label: "Acid wash",
                       count: filterCounts["acid-wash"],
                     },
                     { id: "winter", label: "Winter", count: filterCounts.winter },
                     {
                       id: "tops",
-                      label: "Tees & Shirts",
+                      label: "Tees & shirts",
                       count: filterCounts.tops,
                     },
                   ] as { id: RackFilter; label: string; count: number }[]
@@ -802,18 +790,18 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                           }
                         });
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                      className={`inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
                         active
-                          ? "bg-[#576335] text-[#e6dfd3] shadow-xs"
+                          ? "bg-[#576335] text-[#efe9de]"
                           : studioDark
-                          ? "text-[#b6b1a4] hover:text-white"
-                          : "text-[#575850] hover:text-[#181a15]"
+                          ? "text-[#aaa398] hover:text-[#efe9de]"
+                          : "text-[#5e554a] hover:text-[#1f1b16]"
                       }`}
                     >
                       <span>{tab.label}</span>
                       <span
-                        className={`font-mono text-[10px] ${
-                          active ? "text-[#e5be8a]" : "opacity-60"
+                        className={`font-mono text-[11px] tabular-nums ${
+                          active ? "text-[#efe9de]/80" : "opacity-60"
                         }`}
                       >
                         {tab.count}
@@ -826,44 +814,37 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
               <button
                 type="button"
                 onClick={() => setStudioDark((prev) => !prev)}
-                title="Switch Studio Lighting"
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+                title="Switch studio lighting"
+                className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors duration-150 cursor-pointer ${
                   studioDark
-                    ? "border-[#c99a63]/50 bg-[#22271c] text-[#e6dfd3] hover:border-[#c99a63]"
-                    : "border-[#cfc6b4] bg-white/90 text-[#181a15] hover:border-[#576335]"
+                    ? "border-[#efe9de]/12 bg-[#1c1a18] text-[#efe9de] hover:border-[#c99a63]/50"
+                    : "border-[#1f1b16]/10 bg-white text-[#1f1b16] hover:border-[#576335]"
                 }`}
               >
                 {studioDark ? (
                   <>
-                    <Sun className="h-3.5 w-3.5 text-[#c99a63]" />
-                    <span className="hidden sm:inline">Stone Daylight</span>
+                    <Sun className="h-4 w-4 stroke-[1.5] text-[#c99a63]" />
+                    <span className="hidden sm:inline">Stone</span>
                   </>
                 ) : (
                   <>
-                    <Moon className="h-3.5 w-3.5 text-[#576335]" />
-                    <span className="hidden sm:inline">Obsidian Studio</span>
+                    <Moon className="h-4 w-4 stroke-[1.5] text-[#5e554a]" />
+                    <span className="hidden sm:inline">Obsidian</span>
                   </>
                 )}
               </button>
             </div>
           </div>
 
-          {/* Main Interactive Stage: 7/8-Col Freestanding Boutique Stand + 5/4-Col Product HUD */}
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-7">
+          {/* Main Interactive Stage: 7/8-Col Freestanding Boutique Stand + 5/4-Col Product Card */}
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             {/* LEFT / CENTER: FREESTANDING ARCHITECTURAL BOUTIQUE GARMENT RACK */}
             <div className="relative lg:col-span-7 xl:col-span-8">
-              {/* Subtle Instruction & Counter Strip */}
-              <div className="relative z-20 mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <p
-                  className={`flex items-center gap-1.5 font-medium ${
-                    studioDark ? "text-[#c4bfb0]" : "text-[#55574e]"
-                  }`}
-                >
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#c99a63]" />
-                  <span>
-                    র‍্যাকটি বামে-ডানে স্লাইড করুন বা পোশাকে কার্সর নিন · Slide &amp; inspect{" "}
-                    {filteredRack.length} pieces
-                  </span>
+              <div className="relative z-20 mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <p className={studioDark ? "text-[#aaa398]" : "text-[#5e554a]"}>
+                  {lang === "bn"
+                    ? "র‍্যাকটি বামে-ডানে স্লাইড করুন বা পোশাকে কার্সর নিয়ে বিস্তারিত দেখুন"
+                    : "Slide the rail or hover a garment to inspect"}
                 </p>
 
                 <div className="flex items-center gap-1.5">
@@ -871,43 +852,43 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     type="button"
                     onClick={() => stepItem(-1)}
                     aria-label="Previous garment on rail"
-                    className={`flex h-7 w-7 items-center justify-center rounded-full border transition cursor-pointer ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-[6px] border transition-colors duration-150 cursor-pointer ${
                       studioDark
-                        ? "border-[#323829] bg-[#1d2118] text-[#e6dfd3] hover:border-[#c99a63]"
-                        : "border-[#cfc6b4] bg-white/90 text-[#181a15] hover:border-[#576335]"
+                        ? "border-[#efe9de]/12 bg-[#1c1a18] text-[#efe9de] hover:border-[#c99a63]/50"
+                        : "border-[#1f1b16]/10 bg-white text-[#1f1b16] hover:border-[#576335]"
                     }`}
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
                   </button>
-                  <span className="px-1.5 font-mono text-[11px] font-bold tracking-wider opacity-85">
+                  <span className="px-1.5 font-mono text-xs tabular-nums opacity-80">
                     {pad2(safeIdx + 1)} / {pad2(filteredRack.length)}
                   </span>
                   <button
                     type="button"
                     onClick={() => stepItem(1)}
                     aria-label="Next garment on rail"
-                    className={`flex h-7 w-7 items-center justify-center rounded-full border transition cursor-pointer ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-[6px] border transition-colors duration-150 cursor-pointer ${
                       studioDark
-                        ? "border-[#323829] bg-[#1d2118] text-[#e6dfd3] hover:border-[#c99a63]"
-                        : "border-[#cfc6b4] bg-white/90 text-[#181a15] hover:border-[#576335]"
+                        ? "border-[#efe9de]/12 bg-[#1c1a18] text-[#efe9de] hover:border-[#c99a63]/50"
+                        : "border-[#1f1b16]/10 bg-white text-[#1f1b16] hover:border-[#576335]"
                     }`}
                   >
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-4 w-4 stroke-[1.5]" />
                   </button>
                 </div>
               </div>
 
               {/* PHYSICAL FREESTANDING BOUTIQUE RACK FRAME */}
               <div className="relative px-2 sm:px-3">
-                {/* Overhead Studio Softbox Spotlight Tracking Active Garment */}
+                {/* Quiet Overhead Lighting Cone */}
                 <div
                   ref={spotlightRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 left-0 z-0 h-[420px] w-[340px] rounded-full will-change-transform"
+                  className="pointer-events-none absolute -top-12 left-0 z-0 h-[400px] w-[340px] rounded-full will-change-transform"
                   style={{
                     background: studioDark
-                      ? "radial-gradient(circle, rgba(201,154,99,0.22) 0%, rgba(201,154,99,0.06) 48%, transparent 70%)"
-                      : "radial-gradient(circle, rgba(255,252,243,0.92) 0%, rgba(201,154,99,0.14) 46%, transparent 70%)",
+                      ? "radial-gradient(circle, rgba(239,233,222,0.06) 0%, transparent 65%)"
+                      : "radial-gradient(circle, rgba(255,255,255,0.75) 0%, transparent 65%)",
                   }}
                 />
 
@@ -917,20 +898,20 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                   className="pointer-events-none absolute inset-y-0 left-1.5 z-10 w-8 sm:left-2.5"
                 >
                   <div
-                    className="absolute bottom-[10px] left-3 top-[34px] w-[8px] rounded-full shadow-[2px_0_8px_rgba(0,0,0,0.22)]"
+                    className="absolute bottom-[10px] left-3 top-[34px] w-[8px] rounded-full"
                     style={{
                       background:
                         "linear-gradient(90deg, #1f211c 0%, #63675d 35%, #272a23 72%, #141612 100%)",
                     }}
                   />
                   <div
-                    className="absolute left-[9px] top-[28px] h-[20px] w-[14px] rounded-[3px] border border-[#e5c185]/60 shadow-md"
+                    className="absolute left-[9px] top-[28px] h-[20px] w-[14px] rounded-[3px] border border-[#e5c185]/50"
                     style={{
                       background:
                         "linear-gradient(180deg, #e3be82 0%, #b8894c 48%, #7d5929 100%)",
                     }}
                   />
-                  <div className="absolute bottom-[4px] left-0 h-[8px] w-[34px] rounded-full bg-black/35 blur-[2px]" />
+                  <div className="absolute bottom-[4px] left-0 h-[8px] w-[34px] rounded-full bg-black/30 blur-[2px]" />
                   <div
                     className="absolute bottom-[6px] left-0.5 h-[7px] w-[32px] rounded-full border border-white/15"
                     style={{
@@ -945,20 +926,20 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                   className="pointer-events-none absolute inset-y-0 right-1.5 z-10 w-8 sm:right-2.5"
                 >
                   <div
-                    className="absolute bottom-[10px] right-3 top-[34px] w-[8px] rounded-full shadow-[-2px_0_8px_rgba(0,0,0,0.22)]"
+                    className="absolute bottom-[10px] right-3 top-[34px] w-[8px] rounded-full"
                     style={{
                       background:
                         "linear-gradient(90deg, #1f211c 0%, #63675d 35%, #272a23 72%, #141612 100%)",
                     }}
                   />
                   <div
-                    className="absolute right-[9px] top-[28px] h-[20px] w-[14px] rounded-[3px] border border-[#e5c185]/60 shadow-md"
+                    className="absolute right-[9px] top-[28px] h-[20px] w-[14px] rounded-[3px] border border-[#e5c185]/50"
                     style={{
                       background:
                         "linear-gradient(180deg, #e3be82 0%, #b8894c 48%, #7d5929 100%)",
                     }}
                   />
-                  <div className="absolute bottom-[4px] right-0 h-[8px] w-[34px] rounded-full bg-black/35 blur-[2px]" />
+                  <div className="absolute bottom-[4px] right-0 h-[8px] w-[34px] rounded-full bg-black/30 blur-[2px]" />
                   <div
                     className="absolute bottom-[6px] right-0.5 h-[7px] w-[32px] rounded-full border border-white/15"
                     style={{
@@ -971,7 +952,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                 {/* HORIZONTAL CYLINDRICAL BRUSHED STEEL CROSSBAR */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-5 right-5 top-[34px] z-20 h-[9px] rounded-full shadow-[0_5px_10px_rgba(0,0,0,0.26)] sm:left-6 sm:right-6"
+                  className="pointer-events-none absolute left-5 right-5 top-[34px] z-20 h-[9px] rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.22)] sm:left-6 sm:right-6"
                   style={{
                     background:
                       "linear-gradient(180deg, #f8fafc 0%, #d4d4d8 28%, #52525b 66%, #1f2023 86%, #a1a1aa 100%)",
@@ -979,23 +960,23 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                 >
                   <div
                     ref={gliderRef}
-                    className="pointer-events-none absolute -top-[1px] left-0 hidden h-[11px] w-14 rounded-full bg-gradient-to-r from-transparent via-[#e5be8a]/85 to-transparent sm:block will-change-transform"
+                    className="pointer-events-none absolute -top-[1px] left-0 hidden h-[11px] w-14 rounded-full bg-gradient-to-r from-transparent via-[#e5be8a]/80 to-transparent sm:block will-change-transform"
                   />
                 </div>
 
-                {/* Floating Boutique Slide Buttons */}
+                {/* Floating Slide Buttons */}
                 {canScrollLeft && (
                   <button
                     type="button"
                     onClick={() => slideRackViewport(-1)}
                     aria-label="Slide garment rack left"
-                    className={`absolute left-0 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-lg transition cursor-pointer ${
+                    className={`absolute left-0 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg border shadow-[0_8px_20px_rgba(0,0,0,0.1)] transition-colors duration-150 cursor-pointer ${
                       studioDark
-                        ? "border-[#c99a63]/55 bg-[#181b14] text-[#f5f2ea] hover:bg-[#576335]"
-                        : "border-[#c99a63]/60 bg-white text-[#181a15] hover:bg-[#576335] hover:text-white"
+                        ? "border-[#efe9de]/15 bg-[#1c1a18] text-[#efe9de] hover:bg-[#576335]"
+                        : "border-[#1f1b16]/12 bg-white text-[#1f1b16] hover:bg-[#576335] hover:text-[#efe9de]"
                     }`}
                   >
-                    <ChevronLeft className="h-4 w-4" />
+                    <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
                   </button>
                 )}
 
@@ -1004,13 +985,13 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     type="button"
                     onClick={() => slideRackViewport(1)}
                     aria-label="Slide garment rack right"
-                    className={`absolute right-0 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border shadow-lg transition cursor-pointer ${
+                    className={`absolute right-0 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg border shadow-[0_8px_20px_rgba(0,0,0,0.1)] transition-colors duration-150 cursor-pointer ${
                       studioDark
-                        ? "border-[#c99a63]/55 bg-[#181b14] text-[#f5f2ea] hover:bg-[#576335]"
-                        : "border-[#c99a63]/60 bg-white text-[#181a15] hover:bg-[#576335] hover:text-white"
+                        ? "border-[#efe9de]/15 bg-[#1c1a18] text-[#efe9de] hover:bg-[#576335]"
+                        : "border-[#1f1b16]/12 bg-white text-[#1f1b16] hover:bg-[#576335] hover:text-[#efe9de]"
                     }`}
                   >
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-4 w-4 stroke-[1.5]" />
                   </button>
                 )}
 
@@ -1078,25 +1059,25 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                         }`}
                         style={{
                           zIndex: zOrder,
-                          transition: "opacity 200ms ease",
+                          transition: "opacity 180ms ease",
                         }}
                       >
-                        {/* Boutique Price Hangtag Pill Above Rail on Active Garment */}
+                        {/* Woven Hangtag Price Pill Above Rail on Active Garment */}
                         <div
-                          className={`pointer-events-none absolute -top-[22px] z-50 flex items-center gap-1 whitespace-nowrap rounded-full border border-[#c99a63]/75 bg-[#181a15] px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#f2ece0] shadow-md transition-[transform,opacity] duration-200 ${
+                          className={`pointer-events-none absolute -top-[22px] z-50 flex items-center gap-1 whitespace-nowrap rounded-[6px] border border-[#efe9de]/15 bg-[#161513] px-2 py-0.5 font-mono text-[11px] font-medium text-[#efe9de] tabular-nums transition-[transform,opacity] duration-150 ${
                             isActive
-                              ? "translate-y-0 scale-100 opacity-100"
-                              : "translate-y-1.5 scale-90 opacity-0"
+                              ? "translate-y-0 opacity-100"
+                              : "translate-y-1 opacity-0"
                           }`}
                         >
                           <span className="text-[#c99a63]">
-                            #{pad2(idx + 1)}
+                            {pad2(idx + 1)}
                           </span>
                           <span>·</span>
                           <span>{formatPrice(itemPrice)}</span>
                         </div>
 
-                        {/* Specular Hook-on-Pipe Seat Highlight */}
+                        {/* Hook-on-Pipe Contact Highlight */}
                         <div
                           aria-hidden="true"
                           className={`pointer-events-none absolute top-[7px] z-40 h-[5px] w-[7px] rounded-full transition-opacity duration-150 ${
@@ -1106,7 +1087,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                           }`}
                         />
 
-                        {/* Swinging Hanger + Garment Silhouette (Zero CSS Filters — Shadow Baked into WebP) */}
+                        {/* Swinging Hanger + Garment Silhouette */}
                         <div
                           ref={(el) => {
                             pivotRefs.current[idx] = el;
@@ -1120,7 +1101,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                               draggable={false}
                               loading={idx < 6 ? "eager" : "lazy"}
                               decoding="async"
-                              className="pointer-events-none h-[232px] w-auto max-w-[196px] object-contain select-none sm:h-[270px] sm:max-w-[224px] xl:h-[292px] xl:max-w-[238px]"
+                              className="pointer-events-none h-[232px] w-auto max-w-[196px] object-contain select-none sm:h-[268px] sm:max-w-[224px] xl:h-[292px] xl:max-w-[238px]"
                             />
                           ) : (
                             <div className="pointer-events-none flex flex-col items-center">
@@ -1142,12 +1123,12 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                                   strokeWidth="1.1"
                                 />
                               </svg>
-                              <div className="-mt-1 h-[190px] w-[138px] overflow-hidden rounded-md border border-[#c99a63]/45 bg-[#f8f5ee] p-1 shadow-md sm:h-[224px] sm:w-[156px]">
+                              <div className="-mt-1 h-[190px] w-[138px] overflow-hidden rounded-lg border border-[#c99a63]/40 bg-[#f7f4ee] p-1 shadow-sm sm:h-[224px] sm:w-[156px]">
                                 <img
                                   src={item.primaryImage}
                                   alt={item.name}
                                   draggable={false}
-                                  className="h-full w-full rounded-xs object-cover"
+                                  className="h-full w-full rounded-[4px] object-cover"
                                 />
                               </div>
                             </div>
@@ -1170,7 +1151,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
               </div>
 
               {/* Bottom Boutique Rack Index Scrubber */}
-              <div className="mt-1 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {filteredRack.map((item, idx) => {
                     const active = idx === safeIdx;
@@ -1183,12 +1164,12 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                           selectSlot(idx, { scrollMode: "center" })
                         }
                         aria-label={`Select piece ${idx + 1}: ${item.name}`}
-                        className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                        className={`h-1.5 rounded-full transition-all duration-150 cursor-pointer ${
                           active
-                            ? "w-8 bg-[#576335] ring-1 ring-[#c99a63]/60"
+                            ? "w-7 bg-[#576335]"
                             : studioDark
-                            ? "w-2.5 bg-white/22 hover:bg-[#c99a63]/75"
-                            : "w-2.5 bg-[#181a15]/22 hover:bg-[#576335]/70"
+                            ? "w-2 bg-[#efe9de]/20 hover:bg-[#efe9de]/45"
+                            : "w-2 bg-[#1f1b16]/18 hover:bg-[#1f1b16]/40"
                         }`}
                       />
                     );
@@ -1196,54 +1177,53 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                 </div>
 
                 <span
-                  className={`hidden items-center gap-1 text-[11px] font-medium sm:inline-flex ${
-                    studioDark ? "text-[#a8a395]" : "text-[#63655c]"
+                  className={`hidden items-center gap-1.5 text-xs sm:inline-flex ${
+                    studioDark ? "text-[#aaa398]" : "text-[#7b7266]"
                   }`}
                 >
-                  <GripHorizontal className="h-3.5 w-3.5 text-[#c99a63]" />
-                  <span>Drag rail or tap dots to browse all {filteredRack.length}</span>
+                  <GripHorizontal className="h-4 w-4 stroke-[1.5]" />
+                  <span>
+                    {lang === "bn"
+                      ? `সব ${filteredRack.length}টি দেখতে ড্র্যাগ করুন`
+                      : `Drag rail or select markers (${filteredRack.length})`}
+                  </span>
                 </span>
               </div>
             </div>
 
-            {/* RIGHT: PERSISTENT LIVE PRODUCT DETAILS HUD CARD */}
+            {/* RIGHT: PERSISTENT GARMENT INSPECTOR CARD (Crisp Cotton / Charcoal Card, Woven Tag Hierarchy) */}
             <div className="lg:col-span-5 xl:col-span-4">
               <div
-                className={`relative overflow-hidden rounded-2xl border p-5 shadow-[0_20px_50px_rgba(20,22,16,0.14)] backdrop-blur-md transition-colors duration-300 sm:p-6 ${
+                className={`relative overflow-hidden rounded-2xl border p-5 transition-colors duration-200 sm:p-6 ${
                   studioDark
-                    ? "border-[#c99a63]/35 bg-[#1c2017]/92 text-[#f5f2ea]"
-                    : "border-white/90 bg-white/92 text-[#181a15]"
+                    ? "border-[#efe9de]/10 bg-[#1c1a18] text-[#efe9de]"
+                    : "border-[#1f1b16]/10 bg-white text-[#1f1b16] shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
                 }`}
               >
                 <div key={activeProduct.id} className="habbito-hud-content">
-                  {/* Top Badge + Rack Slot Number + SKU + Quick Actions */}
+                  {/* Top Woven Tag Slot + SKU + Utility Icons */}
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-[#576335] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#e6dfd3]">
-                        {activeProduct.badgeText || "STUDIO PIECE"}
-                      </span>
-                      <span
-                        className={`font-mono text-[11px] font-semibold ${
-                          studioDark ? "text-[#a8a499]" : "text-[#686a61]"
-                        }`}
-                      >
-                        RACK #{pad2(safeIdx + 1)} · {activeProduct.sku}
-                      </span>
-                    </div>
+                    <span
+                      className={`font-mono text-xs tabular-nums ${
+                        studioDark ? "text-[#aaa398]" : "text-[#7b7266]"
+                      }`}
+                    >
+                      Piece {pad2(safeIdx + 1)} · {activeProduct.sku}
+                    </span>
 
                     <div className="flex items-center gap-1.5">
                       {to.enableQuickView && (
                         <button
                           type="button"
                           onClick={() => setQuickViewProduct(activeProduct)}
-                          title="Quick View Modal"
-                          className={`flex h-8 w-8 items-center justify-center rounded-full border transition cursor-pointer ${
+                          title="Quick View"
+                          className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-150 cursor-pointer ${
                             studioDark
-                              ? "border-[#323829] bg-[#252a1e] text-[#e6dfd3] hover:border-[#c99a63]"
-                              : "border-[#e2ddd2] bg-white text-[#181a15] hover:border-[#576335]"
+                              ? "border-[#efe9de]/10 bg-[#262421] text-[#aaa398] hover:text-[#efe9de]"
+                              : "border-[#1f1b16]/10 bg-[#f7f4ee] text-[#5e554a] hover:text-[#1f1b16]"
                           }`}
                         >
-                          <Eye className="h-3.5 w-3.5" />
+                          <Eye className="h-4 w-4 stroke-[1.5]" />
                         </button>
                       )}
                       {to.enableWishlist && (
@@ -1251,31 +1231,37 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                           type="button"
                           onClick={() => toggleWishlist(activeProduct)}
                           title="Save to Wishlist"
-                          className={`flex h-8 w-8 items-center justify-center rounded-full border transition cursor-pointer ${
+                          className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-150 cursor-pointer ${
                             wished
-                              ? "border-[#576335] bg-[#576335] text-[#e6dfd3]"
+                              ? "border-[#576335] bg-[#576335] text-[#efe9de]"
                               : studioDark
-                              ? "border-[#323829] bg-[#252a1e] text-[#e6dfd3] hover:border-[#c99a63]"
-                              : "border-[#e2ddd2] bg-white text-[#181a15] hover:border-[#576335]"
+                              ? "border-[#efe9de]/10 bg-[#262421] text-[#aaa398] hover:text-[#efe9de]"
+                              : "border-[#1f1b16]/10 bg-[#f7f4ee] text-[#5e554a] hover:text-[#1f1b16]"
                           }`}
                         >
                           <Heart
-                            className={`h-3.5 w-3.5 ${wished ? "fill-current" : ""}`}
+                            className={`h-4 w-4 stroke-[1.5] ${
+                              wished ? "fill-current" : ""
+                            }`}
                           />
                         </button>
                       )}
                     </div>
                   </div>
 
-                  {/* Product Title + Secondary Model Look Thumbnail */}
-                  <div className="mt-3.5 flex items-start justify-between gap-3">
+                  {/* Product Title + Secondary On-Model Look Thumbnail */}
+                  <div className="mt-3 flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c99a63]">
+                      <p
+                        className={`text-xs ${
+                          studioDark ? "text-[#aaa398]" : "text-[#7b7266]"
+                        }`}
+                      >
                         {activeProduct.categoryName}
                       </p>
                       <Link
                         href={`/product/${activeProduct.slug}`}
-                        className="mt-1 block text-lg font-extrabold leading-snug transition hover:text-[#576335] sm:text-[19px]"
+                        className="mt-1 block text-lg font-medium leading-snug tracking-[-0.01em] transition-colors duration-150 hover:text-[#576335]"
                       >
                         {activeProduct.name}
                       </Link>
@@ -1284,22 +1270,23 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     {activeProduct.secondaryImage && (
                       <Link
                         href={`/product/${activeProduct.slug}`}
-                        title="View On-Model Look"
-                        className="group relative h-16 w-14 shrink-0 overflow-hidden rounded-lg border border-[#c99a63]/45 shadow-xs"
+                        title="On-model look"
+                        className={`relative h-16 w-14 shrink-0 overflow-hidden rounded-lg border ${
+                          studioDark ? "border-[#efe9de]/12" : "border-[#1f1b16]/10"
+                        }`}
                       >
                         <img
                           src={activeProduct.secondaryImage}
-                          alt={`${activeProduct.name} model look`}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
+                          alt={`${activeProduct.name} look`}
+                          className="h-full w-full object-cover object-top"
                         />
                       </Link>
                     )}
                   </div>
 
-                  {/* Fabric / Construction Spec Highlight */}
                   <p
                     className={`mt-2.5 line-clamp-2 text-xs leading-relaxed ${
-                      studioDark ? "text-[#c4bfb2]" : "text-[#585951]"
+                      studioDark ? "text-[#aaa398]" : "text-[#5e554a]"
                     }`}
                   >
                     {activeProduct.shortDescription}
@@ -1310,10 +1297,10 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                       {activeProduct.specs.slice(0, 2).map((sp) => (
                         <span
                           key={sp.label}
-                          className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${
+                          className={`rounded-[6px] border px-2 py-0.5 text-[11px] ${
                             studioDark
-                              ? "border-[#313728] bg-[#141710]/70 text-[#dfd9cb]"
-                              : "border-[#e3ded3] bg-[#f7f5f0] text-[#2a2d24]"
+                              ? "border-[#efe9de]/10 bg-[#262421] text-[#aaa398]"
+                              : "border-[#1f1b16]/8 bg-[#f7f4ee] text-[#5e554a]"
                           }`}
                         >
                           {sp.value}
@@ -1322,28 +1309,39 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     </div>
                   )}
 
-                  {/* Live BDT Price Row */}
-                  <div className="mt-4 flex flex-wrap items-baseline gap-2.5 border-t border-b border-[#c99a63]/20 py-3">
-                    <span className="text-2xl font-extrabold tracking-tight tabular-nums">
+                  {/* Price Row */}
+                  <div
+                    className={`mt-4 flex flex-wrap items-baseline gap-2.5 border-y py-3 ${
+                      studioDark ? "border-[#efe9de]/10" : "border-[#1f1b16]/8"
+                    }`}
+                  >
+                    <span className="font-mono text-2xl font-medium tracking-tight tabular-nums">
                       {formatPrice(effectivePrice)}
                     </span>
                     {hasDiscount && (
                       <>
                         <span
-                          className={`text-sm line-through tabular-nums ${
-                            studioDark ? "text-[#8e8a7e]" : "text-[#8b8c84]"
+                          className={`font-mono text-sm line-through tabular-nums ${
+                            studioDark ? "text-[#8a847a]" : "text-[#7b7266]"
                           }`}
                         >
                           {formatPrice(activeProduct.priceUsd)}
                         </span>
-                        <span className="rounded-full bg-[#c99a63]/20 px-2 py-0.5 text-[11px] font-bold text-[#9d6e34] dark:text-[#e2b67d]">
+                        <span className="font-mono text-xs text-[#576335] tabular-nums">
                           Save {formatPrice(savedUsd)}
                         </span>
                       </>
                     )}
-                    <span className="ml-auto text-[11px] font-semibold text-emerald-600">
-                      ●{" "}
-                      {activeProduct.stock > 0 ? "Ready for COD" : "Out of Stock"}
+                    <span
+                      className={`ml-auto text-xs ${
+                        activeProduct.stock > 0
+                          ? studioDark
+                            ? "text-[#4cc38a]"
+                            : "text-[#16a34a]"
+                          : "text-[#dc2626]"
+                      }`}
+                    >
+                      {activeProduct.stock > 0 ? "In stock · COD" : "Out of stock"}
                     </span>
                   </div>
 
@@ -1351,16 +1349,18 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                   {activeProduct.colors.length > 0 && (
                     <div className="mt-3 flex items-center justify-between gap-2">
                       <span
-                        className={`text-xs font-medium ${
-                          studioDark ? "text-[#b8b3a6]" : "text-[#5c5d55]"
+                        className={`text-xs ${
+                          studioDark ? "text-[#aaa398]" : "text-[#5e554a]"
                         }`}
                       >
                         Color:{" "}
-                        <strong
-                          className={studioDark ? "text-white" : "text-[#181a15]"}
+                        <span
+                          className={`font-medium ${
+                            studioDark ? "text-[#efe9de]" : "text-[#1f1b16]"
+                          }`}
                         >
                           {selectedColor || activeProduct.colors[0].name}
-                        </strong>
+                        </span>
                       </span>
                       <div className="flex items-center gap-1.5">
                         {activeProduct.colors.map((c) => {
@@ -1371,9 +1371,9 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                               type="button"
                               onClick={() => setSelectedColor(c.name)}
                               title={c.name}
-                              className={`h-5 w-5 rounded-full border transition cursor-pointer ${
+                              className={`h-5 w-5 rounded-full border transition-colors duration-150 cursor-pointer ${
                                 chosen
-                                  ? "scale-110 ring-2 ring-[#c99a63] ring-offset-1"
+                                  ? "ring-2 ring-[#576335] ring-offset-1"
                                   : "opacity-80 hover:opacity-100"
                               }`}
                               style={{ backgroundColor: c.hex }}
@@ -1390,13 +1390,17 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                       <div className="mb-1.5 flex items-center justify-between text-xs">
                         <span
                           className={
-                            studioDark ? "text-[#b8b3a6]" : "text-[#5c5d55]"
+                            studioDark ? "text-[#aaa398]" : "text-[#5e554a]"
                           }
                         >
-                          Select Size:
+                          Size
                         </span>
-                        <span className="font-semibold text-[#c99a63]">
-                          {selectedSize} · Relaxed Fit
+                        <span
+                          className={`font-mono text-[11px] ${
+                            studioDark ? "text-[#c99a63]" : "text-[#576335]"
+                          }`}
+                        >
+                          {selectedSize}
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -1407,12 +1411,12 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                               key={sz}
                               type="button"
                               onClick={() => setSelectedSize(sz)}
-                              className={`min-w-[40px] rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                              className={`min-w-[40px] rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors duration-150 cursor-pointer ${
                                 chosen
-                                  ? "border-[#576335] bg-[#576335] text-[#e6dfd3] shadow-xs"
+                                  ? "border-[#576335] bg-[#576335] text-[#efe9de]"
                                   : studioDark
-                                  ? "border-[#323829] bg-[#141710] text-[#e6dfd3] hover:border-[#c99a63]"
-                                  : "border-[#dcd6c8] bg-white text-[#181a15] hover:border-[#576335]"
+                                  ? "border-[#efe9de]/12 bg-[#262421] text-[#efe9de] hover:border-[#efe9de]/30"
+                                  : "border-[#1f1b16]/12 bg-white text-[#1f1b16] hover:border-[#576335]"
                               }`}
                             >
                               {sz}
@@ -1423,7 +1427,7 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                     </div>
                   )}
 
-                  {/* Action Buttons */}
+                  {/* Action Buttons (One primary, one quiet secondary) */}
                   <div className="mt-4 flex items-center gap-2.5">
                     <button
                       type="button"
@@ -1435,18 +1439,22 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
                           openDrawer: true,
                         })
                       }
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#181a15] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#e6dfd3] shadow-md transition hover:bg-[#576335] disabled:opacity-50 cursor-pointer"
+                      className={`inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors duration-150 disabled:opacity-50 cursor-pointer ${
+                        studioDark
+                          ? "bg-[#efe9de] text-[#161513] hover:bg-[#576335] hover:text-[#efe9de]"
+                          : "bg-[#161513] text-[#efe9de] hover:bg-[#576335]"
+                      }`}
                     >
-                      <span>Add to Bag</span>
-                      <ArrowRight className="h-4 w-4 text-[#c99a63]" />
+                      <span>Add to bag</span>
+                      <ArrowRight className="h-4 w-4 stroke-[1.5]" />
                     </button>
 
                     <Link
                       href={`/product/${activeProduct.slug}`}
-                      className={`inline-flex h-11 items-center justify-center rounded-xl border px-4 text-xs font-bold uppercase tracking-wider transition ${
+                      className={`inline-flex h-11 items-center justify-center rounded-lg border px-4 text-sm font-medium transition-colors duration-150 ${
                         studioDark
-                          ? "border-[#363c2c] bg-[#23281d] text-[#e6dfd3] hover:border-[#c99a63]"
-                          : "border-[#d8d1c2] bg-white text-[#181a15] hover:border-[#181a15]"
+                          ? "border-[#efe9de]/14 bg-[#262421] text-[#efe9de] hover:border-[#efe9de]/30"
+                          : "border-[#1f1b16]/12 bg-white text-[#1f1b16] hover:bg-[#f7f4ee]"
                       }`}
                     >
                       Details
@@ -1456,29 +1464,6 @@ export function StudioHangerHero({ products }: { products: ProductDTO[] }) {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom Kinetic Streetwear Motion Ticker Strip */}
-      <div className="overflow-hidden border-t border-[#2b2f24] bg-[#181a15] py-2.5 text-[#e6dfd3]">
-        <div className="habbito-marquee-track text-[11px] font-bold uppercase tracking-[0.22em]">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center">
-              <span className="px-6 text-[#c99a63]">
-                ★ HABBITO STREETWEAR STUDIO
-              </span>
-              <span className="px-6">• STYLE • COMFORT • ELEGANCE</span>
-              <span className="px-6 text-[#c99a63]">
-                • SOMETIMES SATISFACTION REQUIRES FULFILLING YOUR HABITS
-              </span>
-              <span className="px-6">
-                • 12-PIECE CURATED BOUTIQUE RACK NOW LIVE
-              </span>
-              <span className="px-6 text-[#c99a63]">
-                • NATIONWIDE COD &amp; OUTLET 01 BAHADDARHAT PICKUP
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ export function ScrollToTop() {
 
   useEffect(() => {
     function onScroll() {
-      setVisible(window.scrollY > 360);
+      setVisible(window.scrollY > 420);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -23,9 +23,9 @@ export function ScrollToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Scroll back to top"
       title="Back to top"
-      className="fixed bottom-[116px] right-4 z-[60] flex h-10 w-10 items-center justify-center rounded-full border border-[#c99a63]/50 bg-white text-[#181a15] shadow-lg transition hover:border-[#576335] hover:bg-[#576335] hover:text-[#e6dfd3] xl:bottom-[68px] xl:right-6"
+      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#1f1b16]/12 bg-white text-[#1f1b16] shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-colors duration-150 hover:bg-[#efe9df] cursor-pointer"
     >
-      <ArrowUp className="h-4 w-4" />
+      <ArrowUp className="h-4 w-4 stroke-[1.5]" />
     </button>
   );
 }

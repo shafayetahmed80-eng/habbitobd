@@ -101,7 +101,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={jost.variable}>
-      <body className="min-h-screen bg-white text-[#181a15] antialiased">
+      <body className="min-h-screen bg-[#faf8f4] text-[#1f1b16] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

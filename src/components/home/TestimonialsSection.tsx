@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Quote, Star } from "lucide-react";
+import { Check, Star } from "lucide-react";
 
 interface TestimonialItem {
   id: string;
@@ -19,24 +19,18 @@ export function TestimonialsSection({
   if (testimonials.length === 0) return null;
 
   return (
-    <section className="bg-[#f2eee4] py-16 border-t border-[#e3ddd0]">
+    <section className="border-t border-[#1f1b16]/8 bg-[#faf8f4] py-16">
       <div className="velora-container">
-        <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#576335]">
-              <span className="h-px w-6 bg-[#c99a63]" />
-              <span>05 // COMMUNITY &amp; INBOX PROOF</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#181a15] sm:text-3xl">
-              REAL FEEDBACK FROM{" "}
-              <span className="font-light italic text-[#576335]">
-                HABBITO REGULARS
-              </span>
+            <p className="text-xs font-medium text-[#576335]">Community</p>
+            <h2 className="mt-1 text-2xl font-medium tracking-[-0.02em] text-[#1f1b16] sm:text-3xl">
+              Feedback from Habbito regulars
             </h2>
           </div>
 
-          <span className="rounded-full border border-[#d6cebd] bg-white px-4 py-1.5 text-xs font-bold text-[#181a15]">
-            ★ 4.9 / 5.0 Verified Satisfaction
+          <span className="font-mono text-xs text-[#5e554a] tabular-nums">
+            4.9 / 5.0 average
           </span>
         </div>
 
@@ -44,39 +38,36 @@ export function TestimonialsSection({
           {testimonials.slice(0, 4).map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#e3ddd0] bg-white p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#c99a63] hover:shadow-lg"
+              className="flex flex-col justify-between rounded-2xl border border-[#1f1b16]/8 bg-white p-6"
             >
               <div>
-                <div className="mb-3.5 flex items-center justify-between">
-                  <div className="flex items-center gap-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`h-3.5 w-3.5 ${
-                          i < item.rating
-                            ? "fill-[#c99a63] text-[#c99a63]"
-                            : "text-neutral-300"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <Quote className="h-5 w-5 text-[#576335]/30" />
+                <div className="mb-3 flex items-center gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`h-3.5 w-3.5 stroke-[1.5] ${
+                        i < item.rating
+                          ? "fill-[#c99a63] text-[#c99a63]"
+                          : "text-[#d4cdbd]"
+                      }`}
+                    />
+                  ))}
                 </div>
-                <p className="text-sm leading-relaxed text-[#2c2e26]">
+                <p className="text-sm leading-relaxed text-[#1f1b16]">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-5 border-t border-[#f0ece3] pt-3.5 flex items-center justify-between gap-2">
+              <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#1f1b16]/6 pt-4">
                 <div>
-                  <p className="text-sm font-extrabold text-[#181a15]">
+                  <p className="text-sm font-medium text-[#1f1b16]">
                     {item.name}
                   </p>
-                  <p className="text-[11px] font-medium text-[#686a61]">
+                  <p className="text-xs text-[#7b7266]">
                     {item.role} · {item.city}
                   </p>
                 </div>
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#576335]" />
+                <Check className="h-4 w-4 shrink-0 stroke-[1.5] text-[#576335]" />
               </div>
             </div>
           ))}

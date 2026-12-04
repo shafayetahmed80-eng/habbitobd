@@ -40,35 +40,35 @@ export function CookieConsentBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-14 z-[70] border-t border-[#222222] bg-[#040404] px-4 py-3.5 text-white shadow-2xl xl:bottom-0">
+    <div className="fixed inset-x-0 bottom-14 z-[70] border-t border-[#efe9de]/10 bg-[#161513] px-4 py-3 text-[#efe9de] xl:bottom-0">
       <div className="velora-container flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3 text-xs text-neutral-300">
-          <Cookie className="h-4 w-4 shrink-0 text-[var(--primary-color)]" />
+        <div className="flex items-center gap-2.5 text-xs text-[#aaa398]">
+          <Cookie className="h-4 w-4 shrink-0 stroke-[1.5] text-[#8a847a]" />
           <p>
             {to.cookieMessage ||
-              "We use essential cookies to keep your shopping bag, currency, and language preferences saved cleanly."}{" "}
+              "We use essential cookies to save your bag, currency, and language preferences."}{" "}
             <Link
               href="/privacy-policy"
-              className="underline hover:text-[var(--primary-color)]"
+              className="text-[#efe9de] underline underline-offset-4 hover:text-[#c99a63]"
             >
               Privacy Policy
             </Link>
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => handleChoice("declined")}
-            className="rounded border border-neutral-700 px-3 py-1.5 text-xs font-medium text-neutral-300 transition hover:border-white hover:text-white"
+            className="h-8 rounded-lg border border-[#efe9de]/15 px-3 text-xs font-medium text-[#aaa398] transition-colors duration-150 hover:border-[#efe9de]/35 hover:text-[#efe9de] cursor-pointer"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => handleChoice("accepted")}
-            className="rounded bg-[var(--primary-color)] px-4 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+            className="h-8 rounded-lg bg-[var(--primary-color)] px-3.5 text-xs font-medium text-[#efe9de] transition-opacity duration-150 hover:opacity-90 cursor-pointer"
           >
-            {to.cookieButtonText || "Allow Cookies"}
+            {to.cookieButtonText || "Accept"}
           </button>
         </div>
       </div>

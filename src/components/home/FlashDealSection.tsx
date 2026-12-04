@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Flame } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import type { ProductDTO } from "@/lib/types";
 
@@ -59,39 +59,31 @@ export function FlashDealSection({ flashSale }: { flashSale: FlashDealData }) {
   );
 
   return (
-    <section className="py-12 bg-[#faf8f4]">
+    <section className="bg-[#faf8f4] py-16">
       <div className="velora-container">
-        <div className="overflow-hidden rounded-3xl border border-[#ded8ca] bg-gradient-to-br from-[#f3efe6] via-[#ebe4d6] to-[#e3dac9] px-6 py-10 shadow-sm sm:px-10 lg:py-12">
+        <div className="rounded-2xl border border-[#1f1b16]/10 bg-[#f7f4ee] px-6 py-10 sm:px-10 lg:py-12">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Visual Showcase */}
             <div className="flex flex-col items-center lg:col-span-5">
-              <div className="relative flex aspect-square w-full max-w-[350px] items-center justify-center overflow-hidden rounded-2xl border border-white/80 bg-white/90 p-5 shadow-md">
+              <div className="aspect-square w-full max-w-[340px] overflow-hidden rounded-xl border border-[#1f1b16]/8 bg-white p-4">
                 <img
                   src={product.primaryImage}
                   alt={product.name}
-                  className="h-full w-full rounded-xl object-cover"
+                  className="h-full w-full rounded-lg object-cover object-top"
                 />
-                <div className="absolute right-4 top-4 flex h-20 w-20 flex-col items-center justify-center rounded-full border border-[#c99a63] bg-[#181a15] text-center text-[#e6dfd3] shadow-xl">
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-[#c99a63]">
-                    Drop Price
-                  </span>
-                  <span className="text-sm font-extrabold tabular-nums">
-                    {formatPrice(item.dealPriceUsd)}
-                  </span>
-                </div>
               </div>
 
               {flashSale.items.length > 1 && (
-                <div className="mt-3 flex items-center gap-2">
+                <div className="mt-4 inline-flex items-center gap-1 rounded-lg border border-[#1f1b16]/10 bg-white p-1">
                   {flashSale.items.map((it, idx) => (
                     <button
                       key={it.id}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      className={`rounded-full border px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
+                      className={`h-8 rounded-[6px] px-3 font-mono text-xs font-medium transition-colors duration-150 cursor-pointer ${
                         idx === activeIdx
-                          ? "border-[#576335] bg-[#576335] text-[#e6dfd3]"
-                          : "border-[#cfc7b6] bg-white/80 text-[#181a15]"
+                          ? "bg-[#576335] text-[#efe9de]"
+                          : "text-[#5e554a] hover:text-[#1f1b16]"
                       }`}
                     >
                       Drop 0{idx + 1}
@@ -103,53 +95,49 @@ export function FlashDealSection({ flashSale }: { flashSale: FlashDealData }) {
 
             {/* Countdown & Instant Claim */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#576335] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#e6dfd3]">
-                <Flame className="h-3.5 w-3.5 text-[#c99a63]" />
-                <span>{flashSale.title}</span>
-              </div>
+              <p className="text-xs font-medium text-[#576335]">
+                {flashSale.title}
+              </p>
 
-              <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[#181a15] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-medium leading-tight tracking-[-0.02em] text-[#1f1b16] sm:text-3xl">
                 <Link
                   href={`/product/${product.slug}`}
-                  className="transition hover:text-[#576335]"
+                  className="transition-colors duration-150 hover:text-[#576335]"
                 >
                   {product.name}
                 </Link>
               </h2>
 
-              <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#5c5d55] sm:text-sm">
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#5e554a]">
                 {flashSale.subtitle || product.shortDescription}
               </p>
 
               <div className="mt-4 flex items-baseline gap-3">
-                <span className="text-3xl font-extrabold text-[#181a15] tabular-nums">
+                <span className="font-mono text-3xl font-medium text-[#1f1b16] tabular-nums">
                   {formatPrice(item.dealPriceUsd)}
                 </span>
-                <span className="text-base font-medium text-[#85867e] line-through tabular-nums">
+                <span className="font-mono text-base text-[#7b7266] line-through tabular-nums">
                   {formatPrice(product.priceUsd)}
                 </span>
               </div>
 
               {/* Limited Batch Bar */}
               <div className="mt-5 max-w-md">
-                <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#5c5d55]">
-                  <span>Limited Drop Batch</span>
-                  <span>
-                    Claimed:{" "}
-                    <strong className="text-[#181a15]">
-                      {item.soldCount}/{item.totalQuantity}
-                    </strong>
+                <div className="mb-1.5 flex items-center justify-between text-xs text-[#5e554a]">
+                  <span>Limited batch</span>
+                  <span className="font-mono tabular-nums text-[#1f1b16]">
+                    {item.soldCount}/{item.totalQuantity} claimed
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-white/80">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1f1b16]/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#576335] to-[#c99a63]"
+                    className="h-full rounded-full bg-[#576335]"
                     style={{ width: `${soldPct}%` }}
                   />
                 </div>
               </div>
 
-              {/* Size + Countdown + CTA */}
+              {/* Countdown + Size + CTA */}
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
                   {[
@@ -160,12 +148,12 @@ export function FlashDealSection({ flashSale }: { flashSale: FlashDealData }) {
                   ].map((box) => (
                     <div
                       key={box.label}
-                      className="flex h-16 w-16 flex-col items-center justify-center rounded-xl border border-white bg-white/90 shadow-xs"
+                      className="flex h-16 w-16 flex-col items-center justify-center rounded-xl border border-[#1f1b16]/10 bg-white"
                     >
-                      <span className="font-mono text-lg font-extrabold text-[#181a15] tabular-nums">
+                      <span className="font-mono text-lg font-medium text-[#1f1b16] tabular-nums">
                         {String(box.value).padStart(2, "0")}
                       </span>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#686a61]">
+                      <span className="text-[11px] text-[#7b7266]">
                         {box.label}
                       </span>
                     </div>
@@ -173,16 +161,16 @@ export function FlashDealSection({ flashSale }: { flashSale: FlashDealData }) {
                 </div>
 
                 {product.sizes.length > 0 && (
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     {product.sizes.map((sz) => (
                       <button
                         key={sz}
                         type="button"
                         onClick={() => setSelectedSize(sz)}
-                        className={`h-9 min-w-[36px] rounded-lg border px-2 text-xs font-bold transition cursor-pointer ${
+                        className={`h-10 min-w-[40px] rounded-lg border px-2.5 font-mono text-xs font-medium transition-colors duration-150 cursor-pointer ${
                           selectedSize === sz
-                            ? "border-[#576335] bg-[#576335] text-[#e6dfd3]"
-                            : "border-[#d4cdbd] bg-white text-[#181a15]"
+                            ? "border-[#576335] bg-[#576335] text-[#efe9de]"
+                            : "border-[#1f1b16]/12 bg-white text-[#1f1b16] hover:border-[#576335]"
                         }`}
                       >
                         {sz}
@@ -200,10 +188,10 @@ export function FlashDealSection({ flashSale }: { flashSale: FlashDealData }) {
                       openDrawer: true,
                     })
                   }
-                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#181a15] px-6 text-xs font-bold uppercase tracking-wider text-[#e6dfd3] shadow-md transition hover:bg-[#576335] cursor-pointer"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#161513] px-5 text-sm font-medium text-[#efe9de] transition-colors duration-150 hover:bg-[#576335] cursor-pointer"
                 >
-                  <span>Reserve ({selectedSize})</span>
-                  <ArrowRight className="h-4 w-4 text-[#c99a63]" />
+                  <span>Reserve {selectedSize}</span>
+                  <ArrowRight className="h-4 w-4 stroke-[1.5]" />
                 </button>
               </div>
             </div>
